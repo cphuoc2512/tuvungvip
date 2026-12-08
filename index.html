@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Česky s láskou — Luyện Tiếng Séc A2 ❤️</title>
+  <style>
+    :root {
+      --bg: #fff8f6;
+      --card: #ffffff;
+      --primary: #e11d48;
+      --primary-soft: #ffe4e6;
+      --blue-bg: #eff6ff;
+      --blue-text: #1d4ed8;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --err: #dc2626;
+      --err-bg: #fef2f2;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --border: #f3e8e8;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 2px 0;
+    }
+    .brand h1 { margin: 0; font-size: 1.28rem; color: var(--primary); }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+
+    .speed-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #fff;
+      padding: 5px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+    }
+    .main-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .main-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.22);
+    }
+
+    .section { display: none; flex-direction: column; gap: 10px; }
+    .section.active { display: flex; }
+
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+    }
+
+    .pills-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .pill-btn.done {
+      border-color: #a7f3d0;
+      background: var(--ok-bg);
+      color: #065f46;
+    }
+    .pill-btn.done.active {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+
+    .tools-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tool-btn.active { background: var(--warn-bg); border-color: #f59e0b; color: var(--warn-text); }
+
+    .progress-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+    }
+    .counter-trigger {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #fecdd3;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .counter-trigger:hover { background: #fecdd3; }
+
+    /* GRID MODAL 1-250 */
+    .grid-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.52);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .grid-modal-backdrop.open { display: flex; }
+    .grid-modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+    }
+    .grid-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-modal-head h3 { margin: 0; font-size: 1.02rem; color: var(--text); }
+    .close-modal-btn {
+      border: none;
+      background: #f3f4f6;
+      color: #374151;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+    .box-sample-ok {
+      width: 14px; height: 14px; border-radius: 4px;
+      border: 2px solid #16a34a; background: #dcfce7; display: inline-block;
+    }
+    .box-sample-gray {
+      width: 14px; height: 14px; border-radius: 4px;
+      border: 2px solid #9ca3af; background: #f9fafb; display: inline-block;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 6px;
+      overflow-y: auto;
+      padding: 4px 2px 8px;
+    }
+    .num-square {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 2px solid #9ca3af;
+      background: #f9fafb;
+      color: #374151;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .num-square.learned-box {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .num-square.current-box {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.07);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 0.74rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .season-badge { font-size: 0.74rem; padding: 4px 9px; border-radius: 999px; font-weight: 600; }
+    .season-hot { background: #fef3c7; color: #b45309; }
+    .season-cold { background: #dbeafe; color: #1d4ed8; }
+    .season-all { background: #f3f4f6; color: #374151; }
+
+    .hint-btn {
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      color: #b45309;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .visual-box { text-align: center; font-size: 3.2rem; line-height: 1.1; margin: 2px 0 -4px; display: none; }
+    .visual-box.show { display: block; }
+
+    .vi-prompt { text-align: center; font-size: 1.38rem; font-weight: 700; color: var(--text); padding: 4px 0 0; }
+    .hint-text { text-align: center; font-size: 0.84rem; color: #b45309; min-height: 18px; font-weight: 600; }
+
+    .cz-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e5e7eb;
+      font-size: 1.02rem;
+      outline: none;
+    }
+    .cz-input:focus { border-color: var(--primary); }
+
+    .cz-keys { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 10px 0; }
+    .cz-key {
+      border: 1px solid var(--border);
+      background: #fff8f6;
+      color: var(--text);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .action-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: var(--text);
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .result-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+    .result-box.show { display: flex; }
+    .diff-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; line-height: 1.5; }
+    .char-ok { color: var(--ok); font-weight: 700; }
+    .char-wrong {
+      color: var(--err);
+      background: #fee2e2;
+      font-weight: 700;
+      padding: 0 2px;
+      border-radius: 3px;
+      text-decoration: underline wavy var(--err);
+    }
+    .target-word {
+      color: #047857;
+      background: #d1fae5;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .syn-note { font-size: 0.84rem; color: var(--blue-text); background: var(--blue-bg); padding: 7px 9px; border-radius: 8px; }
+
+    .flip-btn {
+      border: none;
+      background: #1f2937;
+      color: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .back-view { display: none; flex-direction: column; gap: 10px; }
+    .back-view.show { display: flex; }
+
+    .main-cz-box {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      padding: 12px 14px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .main-cz-word { font-size: 1.35rem; font-weight: 700; }
+
+    .info-list { display: flex; flex-direction: column; gap: 7px; }
+    .info-item {
+      background: #f9fafb;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-item.note { background: var(--warn-bg); color: var(--warn-text); }
+    .info-item.ex { background: #fdf2f8; color: #831843; }
+    .ex-vi { font-size: 0.82rem; color: #4b5563; margin-top: 3px; }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-right: 5px;
+      display: inline-block;
+    }
+    .tag.note { background: #fde68a; color: var(--warn-text); }
+    .tag.ex { background: #fce7f3; color: #9d174d; }
+
+    .mini-speak {
+      border: none;
+      background: rgba(255,255,255,0.92);
+      border-radius: 999px;
+      padding: 5px 9px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .controls { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; }
+    button.nav {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 11px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    button.learned { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+    /* READING CLOZE STYLES */
+    .reading-title { font-size: 1.15rem; font-weight: 700; color: var(--text); margin: 0; }
+    .reading-sub { font-size: 0.84rem; color: var(--muted); margin: 2px 0 0; }
+    .reading-body {
+      font-size: 1rem;
+      line-height: 2.1;
+      color: var(--text);
+      background: #fffdfd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .blank-select {
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 3px 6px;
+      margin: 0 2px;
+      border-radius: 8px;
+      border: 1.5px solid #d1d5db;
+      background: #fff;
+      color: var(--blue-text);
+      cursor: pointer;
+      outline: none;
+    }
+    .blank-select.correct { border-color: var(--ok); background: var(--ok-bg); color: #065f46; }
+    .blank-select.wrong { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+    .blank-fix {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 3px;
+    }
+    .trans-box {
+      display: none;
+      background: var(--blue-bg);
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .trans-box.show { display: block; }
+    .explain-list {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .explain-list.show { display: flex; }
+    .explain-item { padding: 6px 8px; border-radius: 8px; background: #fff; border: 1px solid #f3f4f6; }
+    .explain-item.ok { border-left: 3px solid var(--ok); }
+    .explain-item.bad { border-left: 3px solid var(--err); }
+
+    /* SENTENCE ORDERING STYLES */
+    .sent-vi {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      background: #fff8f6;
+      border: 1px dashed #fda4af;
+      border-radius: 14px;
+      padding: 12px;
+      line-height: 1.45;
+    }
+    .answer-zone {
+      min-height: 66px;
+      background: #f9fafb;
+      border: 2px dashed #d1d5db;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-content: flex-start;
+    }
+    .answer-zone.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .answer-zone.bad { border-color: var(--err); background: var(--err-bg); }
+    .zone-placeholder { font-size: 0.84rem; color: #9ca3af; align-self: center; margin: auto; }
+
+    .word-bank { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; padding: 4px 0; }
+    .word-chip {
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      user-select: none;
+    }
+    .word-chip.picked { background: var(--blue-bg); border-color: #93c5fd; color: var(--blue-text); }
+    .word-chip.used { opacity: 0.28; pointer-events: none; }
+
+    .sent-feedback {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .sent-feedback.show { display: flex; }
+    .sent-feedback.ok { background: var(--ok-bg); color: #065f46; }
+    .sent-feedback.bad { background: var(--err-bg); color: #991b1b; }
+
+    .love-note {
+      background: #fff;
+      border: 1px dashed #fda4af;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #4b5563;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Česky s láskou — A2 ❤️</h1>
+        <p>Từ vựng • Đọc hiểu giới từ • Sắp xếp câu chuẩn A2</p>
+      </div>
+      <button class="speed-pill" id="speedBtn" onclick="toggleSpeed()">🐢 0.8x</button>
+    </header>
+
+    <div class="main-tabs">
+      <button class="main-tab active" id="tabVocab" onclick="switchTab('vocab')">🗂️ Từ vựng</button>
+      <button class="main-tab" id="tabReading" onclick="switchTab('reading')">📖 Đọc hiểu</button>
+      <button class="main-tab" id="tabOrder" onclick="switchTab('order')">🧩 Xếp câu</button>
+    </div>
+
+    <!-- ==================== TAB 1: TỪ VỰNG (250 TỪ) ==================== -->
+    <div class="section active" id="secVocab">
+      <input type="text" class="search-box" id="searchInput" placeholder="🔍 Tìm nhanh trong 250 từ (Việt hoặc Séc)..." oninput="onSearch()" />
+
+      <div class="pills-scroll" id="topics"></div>
+
+      <div class="tools-row">
+        <button class="tool-btn active" id="filterUnlearnedBtn" onclick="toggleUnlearned()">Ẩn từ đã thuộc</button>
+        <button class="tool-btn" onclick="shuffleCards()">🔀 Trộn thẻ</button>
+      </div>
+
+      <div class="progress-bar">
+        <button type="button" class="counter-trigger" id="counter" onclick="openGridModal()" title="Bấm để xem bảng 1–250">Thẻ 1 / 250</button>
+        <span id="learnedCount">Đã thuộc: 0 / 250</span>
+      </div>
+
+      <div class="card-box">
+        <div class="card-top">
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span class="badge" id="cardTopic">Chủ đề</span>
+            <span class="season-badge" id="seasonBadge" style="display:none;"></span>
+          </div>
+          <button class="hint-btn" id="hintBtn" onclick="showHint()">💡 Gợi ý</button>
+        </div>
+
+        <div id="frontView">
+          <div class="visual-box" id="visualBox"></div>
+          <div class="vi-prompt" id="viPrompt">...</div>
+          <div class="hint-text" id="hintText"></div>
+
+          <input type="text" class="cz-input" id="inputCz" placeholder="Gõ từ tiếng Séc tại đây..." onkeydown="if(event.key==='Enter') checkInput()" />
+          <div class="cz-keys" id="czKeys"></div>
+
+          <div class="action-row">
+            <button class="btn-primary" onclick="checkInput()">Kiểm tra</button>
+            <button class="btn-secondary" onclick="dontRemember()">Không nhớ</button>
+          </div>
+
+          <div class="result-box" id="resultBox">
+            <div id="diffContent"></div>
+            <button class="flip-btn" onclick="openBack()">🔄 Lật thẻ xem chi tiết & ví dụ</button>
+          </div>
+        </div>
+
+        <div class="back-view" id="backView">
+          <div class="visual-box" id="backVisualBox"></div>
+          <div style="text-align:center; font-size:1.22rem; font-weight:700; color:var(--primary);" id="backVi">...</div>
+
+          <div class="main-cz-box">
+            <span class="main-cz-word" id="backCz">...</span>
+            <button class="mini-speak" onclick="speakCurrentCz()">🔊</button>
+          </div>
+
+          <div class="info-list" id="infoList"></div>
+
+          <button class="btn-secondary" onclick="openFront()">↩ Quay lại mặt trước để gõ lại</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="nav" onclick="prevCard()">← Trước</button>
+        <button class="nav" id="learnedBtn" onclick="toggleLearned()">✓ Đánh dấu thuộc</button>
+        <button class="nav" onclick="nextCard()">Tiếp →</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: ĐỌC HIỂU ĐIỀN GIỚI TỪ A2 ==================== -->
+    <div class="section" id="secReading">
+      <div class="pills-scroll" id="readingTabs"></div>
+
+      <div class="progress-bar">
+        <span id="readingCounter">Bài 1 / 10</span>
+        <span id="readingDoneCount">Hoàn thành: 0 / 10</span>
+      </div>
+
+      <div class="card-box">
+        <div class="card-top">
+          <span class="badge" id="readingTag">Chủ đề A2</span>
+          <button class="hint-btn" onclick="speakFullReading()">🔊 Nghe cả bài</button>
+        </div>
+
+        <div>
+          <h2 class="reading-title" id="readingTitle">...</h2>
+          <p class="reading-sub" id="readingSub">...</p>
+        </div>
+
+        <div class="reading-body" id="readingBody"></div>
+
+        <div class="action-row">
+          <button class="btn-primary" onclick="checkReading()">Kiểm tra giới từ</button>
+          <button class="btn-secondary" onclick="toggleReadingTrans()">🇻🇳 Xem bản dịch</button>
+        </div>
+
+        <div class="trans-box" id="readingTrans"></div>
+        <div class="explain-list" id="readingExplain"></div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn-secondary" onclick="resetReading()">↺ Làm lại bài này</button>
+          <button class="btn-secondary" onclick="nextReading()">Bài tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: SẮP XẾP CÂU A2 ==================== -->
+    <div class="section" id="secOrder">
+      <div class="progress-bar">
+        <span id="orderCounter">Câu 1 / 25</span>
+        <span id="orderDoneCount">Đã đúng: 0 / 25</span>
+      </div>
+
+      <div class="card-box">
+        <div class="card-top">
+          <span class="badge" id="orderTag">Ngữ pháp A2</span>
+          <button class="hint-btn" onclick="hintNextChunk()">💡 Gợi ý 1 từ</button>
+        </div>
+
+        <div class="sent-vi" id="orderVi">...</div>
+
+        <div class="answer-zone" id="answerZone">
+          <span class="zone-placeholder">Bấm vào các mảnh từ bên dưới để ghép thành câu tiếng Séc hoàn chỉnh...</span>
+        </div>
+
+        <div class="word-bank" id="wordBank"></div>
+
+        <div class="action-row">
+          <button class="btn-primary" onclick="checkOrder()">Kiểm tra câu</button>
+          <button class="btn-secondary" onclick="clearOrder()">Xóa làm lại</button>
+        </div>
+
+        <div class="sent-feedback" id="orderFeedback"></div>
+      </div>
+
+      <div class="controls" style="grid-template-columns: 1fr 1fr;">
+        <button class="nav" onclick="prevOrder()">← Câu trước</button>
+        <button class="nav" onclick="nextOrder()">Câu tiếp →</button>
+      </div>
+    </div>
+
+    <div class="love-note">
+      💌 <strong>Míluju tě!</strong> Bấm vào ô <strong>Thẻ ...</strong> để xem bảng số 1–250 bất cứ lúc nào.
+    </div>
+  </div>
+
+  <!-- MODAL BẢNG Ô VUÔNG 1–250 -->
+  <div class="grid-modal-backdrop" id="gridModalBackdrop" onclick="if(event.target===this) closeGridModal()">
+    <div class="grid-modal">
+      <div class="grid-modal-head">
+        <h3>Bảng danh sách 1 – 250</h3>
+        <button type="button" class="close-modal-btn" onclick="closeGridModal()">✕</button>
+      </div>
+      <div class="legend-row">
+        <div style="display:flex; gap:12px;">
+          <span class="legend-chip"><span class="box-sample-ok"></span> Đã thuộc</span>
+          <span class="legend-chip"><span class="box-sample-gray"></span> Chưa thuộc</span>
+        </div>
+        <button type="button" class="tool-btn" id="modalShowAllBtn" onclick="toggleShowAllInModal()">Hiện cả đã thuộc</button>
+      </div>
+      <div class="num-grid" id="numGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. DỮ LIỆU 250 TỪ VỰNG (ĐÃ DỊCH ĐỦ 100%) ====================
+    const RAW_DATA = [
+      // === 1. VZTAHY (50) ===
+      ["1. Vztahy","rodina","Gia đình","Danh từ giống cái (ta rodina = gia đình)","Mám velkou a hodnou rodinu.","Mình có một gia đình đông người và tốt bụng.","",""],
+      ["1. Vztahy","rodiče","Bố mẹ","Luôn dùng ở số nhiều","Moji rodiče bydlí ve Vietnamu.","Bố mẹ mình sống ở Việt Nam.","",""],
+      ["1. Vztahy","matka","Mẹ (trang trọng)","Gọi thân mật: máma / maminka (mẹ, mẹ yêu)","Moje matka skvěle vaří.","Mẹ mình nấu ăn rất ngon.","","máma|maminka"],
+      ["1. Vztahy","otec","Bố (trang trọng)","Gọi thân mật: táta / tatínek (bố, ba)","Můj otec pracuje ve firmě.","Bố mình làm việc ở công ty.","","táta|tatínek"],
+      ["1. Vztahy","bratr","Anh / Em trai","Gọi thân mật: brácha (anh/em trai)","Mám mladšího bratra.","Mình có một em trai.","","brácha"],
+      ["1. Vztahy","sestra","Chị / Em gái","Gọi thân mật: ségra (chị/em gái)","Moje starší sestra žije v Německu.","Chị gái mình sống ở Đức.","","ségra"],
+      ["1. Vztahy","sourozenec","Anh chị em ruột","Số nhiều: sourozenci (các anh chị em ruột)","Máš nějaké sourozence?","Bạn có anh chị em ruột nào không?","",""],
+      ["1. Vztahy","syn","Con trai","Danh từ giống đực (ten syn = con trai)","Jejich syn studuje v Praze.","Con trai họ đang học ở Praha.","",""],
+      ["1. Vztahy","dcera","Con gái","Danh từ giống cái (ta dcera = con gái)","Mají jednu malou dceru.","Họ có một cô con gái nhỏ.","",""],
+      ["1. Vztahy","babička","Bà nội / Bà ngoại","Danh từ giống cái (ta babička = bà)","Babička peče nejlepší koláče.","Bà nướng những chiếc bánh ngon nhất.","",""],
+      ["1. Vztahy","dědeček","Ông nội / Ông ngoại","Gọi thân mật: děda (ông)","Dědeček rád čte noviny.","Ông thích đọc báo.","","děda"],
+      ["1. Vztahy","teta","Cô / Dì / Bác gái","Danh từ giống cái (ta teta = cô/dì)","Moje teta bydlí v Česku.","Cô/Dì mình sống ở Séc.","",""],
+      ["1. Vztahy","strýc","Chú / Cậu / Bác trai","Gọi thân mật: strejda (chú/cậu/bác)","Strýc má vlastní hotel.","Bác trai mình có khách sạn riêng.","","strejda"],
+      ["1. Vztahy","bratranec","Anh / Em họ (nam)","Danh từ giống đực","Můj bratranec studoval v USA.","Anh họ mình từng du học ở Mỹ.","",""],
+      ["1. Vztahy","sestřenice","Chị / Em họ (nữ)","Danh từ giống cái","Sestřenice se brzy vdává.","Chị họ mình sắp lấy chồng rồi.","",""],
+      ["1. Vztahy","manžel","Chồng","Có thể nói thân mật là muž (chồng/đàn ông)","Její manžel je velmi hodný.","Chồng cô ấy rất hiền lành.","","muž"],
+      ["1. Vztahy","manželka","Vợ","Có thể nói thân mật là žena (vợ/phụ nữ)","Seznámím tě se svou manželkou.","Mình sẽ giới thiệu bạn với vợ mình.","","žena"],
+      ["1. Vztahy","přítel","Bạn trai / Người yêu (nam)","Số nhiều: přátelé (bạn bè nói chung)","Můj přítel mi udělal tenhle web.","Bạn trai mình đã làm trang web này cho mình.","","kluk"],
+      ["1. Vztahy","přítelkyně","Bạn gái / Người yêu (nữ)","Danh từ giống cái","Moje přítelkyně je moc hodná.","Bạn gái mình rất tốt bụng.","","holka"],
+      ["1. Vztahy","snoubenec","Chồng chưa cưới","Danh từ giống đực","Představila nám svého snoubence.","Cô ấy đã giới thiệu chồng chưa cưới với chúng tôi.","",""],
+      ["1. Vztahy","snoubenka","Vợ chưa cưới","Danh từ giống cái","Jeho snoubenka má krásný prsten.","Vợ chưa cưới của anh ấy có chiếc nhẫn rất đẹp.","",""],
+      ["1. Vztahy","kamarád","Bạn thân (nam)","Danh từ giống đực","To je můj nejlepší kamarád.","Đây là người bạn thân nhất của mình.","",""],
+      ["1. Vztahy","kamarádka","Bạn thân (nữ)","Danh từ giống cái","Jdu na kávu s kamarádkou.","Mình đi uống cà phê với bạn thân.","",""],
+      ["1. Vztahy","kolega","Đồng nghiệp (nam)","Dạng nữ: kolegyně (đồng nghiệp nữ)","Můj kolega v práci je vtipný.","Đồng nghiệp ở chỗ làm của mình rất hài hước.","","kolegyně"],
+      ["1. Vztahy","soused","Hàng xóm (nam)","Dạng nữ: sousedka (hàng xóm nữ)","Naši sousedé jsou moc milí.","Hàng xóm của chúng tôi rất dễ thương.","","sousedka"],
+      ["1. Vztahy","spolubydlící","Bạn cùng phòng","Dùng chung cho cả nam và nữ","Můj spolubydlící je v pohodě.","Bạn cùng phòng của mình rất thoải mái.","",""],
+      ["1. Vztahy","známý","Người quen (nam)","Dạng nữ: známá (người quen nữ)","Potkal jsem na ulici jednoho známého.","Mình vừa gặp một người quen ngoài đường.","","známá"],
+      ["1. Vztahy","příbuzný","Họ hàng","Số nhiều: příbuzní (những người họ hàng)","Na svatbu přišli všichni příbuzní.","Tất cả họ hàng đều đến dự đám cưới.","",""],
+      ["1. Vztahy","tchyně","Mẹ chồng / Mẹ vợ","Danh từ giống cái","Jeho tchyně je moc přátelská.","Mẹ vợ anh ấy rất thân thiện.","",""],
+      ["1. Vztahy","tchán","Bố chồng / Bố vợ","Danh từ giống đực","Můj tchán má rád fotbal.","Bố vợ mình thích bóng đá.","",""],
+      ["1. Vztahy","švagr","Anh / Em rể, anh / em chồng","Danh từ giống đực","Můj švagr pracuje v bance.","Anh rể mình làm việc trong ngân hàng.","",""],
+      ["1. Vztahy","švagrová","Chị / Em dâu, chị / em vợ","Danh từ giống cái","Švagrová nám pomohla s nákupem.","Chị dâu đã giúp chúng tôi đi mua sắm.","",""],
+      ["1. Vztahy","láska","Tình yêu","Gọi người yêu (Cách 5): lásko! (tình yêu ơi!)","Ty jsi moje velká láska.","Em là tình yêu lớn của anh.","",""],
+      ["1. Vztahy","vztah","Mối quan hệ","Danh từ giống đực","Máme spolu krásný vztah.","Hai đứa mình có một mối quan hệ thật đẹp.","",""],
+      ["1. Vztahy","rande","Buổi hẹn hò","Danh từ giống trung không đổi đuôi","Večer jdeme na romantické rande.","Tối nay chúng mình đi hẹn hò lãng mạn nhé.","","schůzka"],
+      ["1. Vztahy","zásnuby","Lễ đính hôn","Chỉ có dạng số nhiều","Zásnuby byly u moře.","Lễ đính hôn được tổ chức bên bờ biển.","",""],
+      ["1. Vztahy","svatba","Đám cưới","Danh từ giống cái","Příští rok chystají velkou svatbu.","Năm sau họ chuẩn bị tổ chức đám cưới lớn.","",""],
+      ["1. Vztahy","manželství","Cuộc hôn nhân","Danh từ giống trung","Mají šťastné manželství už 20 let.","Họ đã có cuộc hôn nhân hạnh phúc suốt 20 năm.","",""],
+      ["1. Vztahy","rozvod","Ly hôn","Danh từ giống đực","Rozvod je vždycky těžký.","Ly hôn lúc nào cũng khó khăn.","",""],
+      ["1. Vztahy","rozchod","Chia tay (người yêu)","Danh từ giống đực","Po rozchodu byla chvíli smutná.","Sau khi chia tay, cô ấy buồn mất một thời gian.","",""],
+      ["1. Vztahy","přátelství","Tình bạn","Danh từ giống trung","Skutečné přátelství vydrží dlouho.","Tình bạn đích thực sẽ bền lâu.","",""],
+      ["1. Vztahy","důvěra","Sự tin tưởng","Danh từ giống cái","Důvěra je ve vztahu nejdůležitější.","Sự tin tưởng là điều quan trọng nhất trong một mối quan hệ.","",""],
+      ["1. Vztahy","věrnost","Sự chung thủy","Danh từ giống cái","Věrnost a úcta jsou základ.","Sự chung thủy và tôn trọng là nền tảng.","",""],
+      ["1. Vztahy","žárlivost","Sự ghen tuông","Danh từ giống cái","Trocha žárlivosti nevadí.","Ghen một chút cũng không sao đâu.","",""],
+      ["1. Vztahy","hádka","Cuộc cãi vã","Danh từ giống cái","Po každé hádce se rychle usmíříme.","Sau mỗi lần cãi nhau chúng mình đều nhanh chóng làm hòa.","",""],
+      ["1. Vztahy","usmíření","Sự làm hòa","Danh từ giống trung","Usmíření je vždycky sladké.","Làm hòa lúc nào cũng ngọt ngào.","",""],
+      ["1. Vztahy","objetí","Cái ôm","Danh từ giống trung","Potřebuju teď velké objetí.","Bây giờ mình cần một cái ôm thật chặt.","",""],
+      ["1. Vztahy","polibek","Nụ hôn (trang trọng)","Nói thân mật: pusa (cái thơm / nụ hôn)","Dal jí jemný polibek na tvář.","Anh ấy hôn nhẹ lên má cô ấy.","","pusa"],
+      ["1. Vztahy","miláček","Người yêu dấu / Cục cưng","Gọi thân mật: miláčku! (cục cưng ơi!)","Dobrou noc, miláčku!","Chúc ngủ ngon nhé, cục cưng!","","zlato|lásko"],
+      ["1. Vztahy","svobodný","Độc thân (nam)","Dạng nữ: svobodná (độc thân nữ)","Jsem ještě svobodný.","Mình vẫn còn độc thân.","","svobodná|nezadaný"],
+
+      // === 2. QUẦN ÁO & GIÀY DÉP (50) ===
+      ["2. Quần áo & Giày","tričko","Áo phông / Áo thun","NÓNG","V létě nosím hlavně bavlněné tričko.","Mùa hè mình chủ yếu mặc áo phông cotton.","👕",""],
+      ["2. Quần áo & Giày","tílko","Áo ba lỗ / Áo hai dây","NÓNG","Když je horko, beru si tílko.","Khi trời nóng, mình mặc áo ba lỗ/hai dây.","🎽",""],
+      ["2. Quần áo & Giày","kraťasy","Quần đùi / Quần short","NÓNG","Na výlet v létě si vezmu kraťasy.","Đi chơi mùa hè mình sẽ mặc quần short.","🩳","šortky"],
+      ["2. Quần áo & Giày","sukně","Chân váy","NÓNG","Koupila si novou letní sukni.","Cô ấy đã mua một chiếc chân váy mùa hè mới.","👗",""],
+      ["2. Quần áo & Giày","šaty","Váy liền thân / Đầm","NÓNG","V těch šatech vypadáš úžasně.","Em mặc chiếc váy đó trông tuyệt lắm.","👗",""],
+      ["2. Quần áo & Giày","plavky","Đồ bơi","NÓNG","Nezapomeň si na bazén plavky.","Đừng quên mang đồ bơi đi bể bơi nhé.","🩱",""],
+      ["2. Quần áo & Giày","bikiny","Đồ bơi hai mảnh (Bikini)","NÓNG","Na pláž si vzala červené bikiny.","Cô ấy mặc bikini màu đỏ ra biển.","👙",""],
+      ["2. Quần áo & Giày","sandály","Giày xăng-đan","NÓNG","Sandály jsou v létě moc pohodlné.","Giày xăng-đan đi mùa hè rất thoải mái.","👡",""],
+      ["2. Quần áo & Giày","žabky","Dép xỏ ngón / Dép tông","NÓNG","K vodě nosím jen žabky.","Ra bờ nước mình chỉ đi dép tông.","🩴",""],
+      ["2. Quần áo & Giày","pantofle","Dép lê / Dép quai ngang","NÓNG","Doma chodím v měkkých pantoflích.","Ở nhà mình đi dép lê mềm.","🩴",""],
+      ["2. Quần áo & Giày","kšiltovka","Mũ lưỡi trai","NÓNG","Kšiltovka mě chrání před sluncem.","Mũ lưỡi trai giúp mình che nắng.","🧢",""],
+      ["2. Quần áo & Giày","klobouk","Mũ rộng vành / Mũ phớt","NÓNG","U moře nosí slaměný klobouk.","Ở biển cô ấy đội mũ cói rộng vành.","👒",""],
+      ["2. Quần áo & Giày","sluneční brýle","Kính râm / Kính mát","NÓNG","Dnes svítí slunce, vezmi si sluneční brýle.","Hôm nay trời nắng, nhớ mang kính râm nhé.","🕶️",""],
+      ["2. Quần áo & Giày","halenka","Áo kiểu nữ (áo sơ mi mềm)","NÓNG","Ta bílá halenka se hodí k sukni.","Chiếc áo kiểu màu trắng đó hợp với chân váy.","👚",""],
+      ["2. Quần áo & Giày","overal","Bộ jumpsuit / Đồ liền quần","NÓNG","Letní overal je moc stylový.","Bộ jumpsuit mùa hè trông rất thời trang.","👗",""],
+      ["2. Quần áo & Giày","šátek","Khăn mỏng / Khăn choàng nhẹ","NÓNG","U krku měla hedvábný šátek.","Cô ấy quàng một chiếc khăn lụa mỏng ở cổ.","🧣",""],
+      ["2. Quần áo & Giày","kabát","Áo khoác dáng dài (Măng tô)","LẠNH","Mám rád hnědý zimní kabát.","Mình thích áo khoác măng tô mùa đông màu nâu.","🧥",""],
+      ["2. Quần áo & Giày","bunda","Áo khoác (Jacket)","LẠNH","Venku je zima, oblékni si bundu.","Ngoài trời lạnh đấy, mặc áo khoác vào nhé.","🧥",""],
+      ["2. Quần áo & Giày","péřová bunda","Áo phao lông vũ","LẠNH","V mrazu je nejlepší péřová bunda.","Trời rét đậm thì áo phao lông vũ là tốt nhất.","🧥",""],
+      ["2. Quần áo & Giày","svetr","Áo len","LẠNH","Ten vlněný svetr krásně hřeje.","Chiếc áo len đó mặc rất ấm.","🧶",""],
+      ["2. Quần áo & Giày","mikina","Áo nỉ / Áo hoodie","LẠNH","Rád nosím pohodlnou mikinu s kapucí.","Mình thích mặc áo hoodie có mũ thoải mái.","🧥",""],
+      ["2. Quần áo & Giày","rolák","Áo cổ lọ","LẠNH","Pod kabát si beru černý rolák.","Bên trong áo măng tô mình mặc áo cổ lọ màu đen.","🧶",""],
+      ["2. Quần áo & Giày","vesta","Áo ghi-lê / Áo khoác không tay","LẠNH","Na podzim stačí teplá vesta.","Mùa thu mặc một chiếc áo ghi-lê ấm là đủ.","🦺",""],
+      ["2. Quần áo & Giày","šála","Khăn quàng cổ mùa đông","LẠNH","Omotej si šálu kolem krku.","Quàng khăn quanh cổ vào nhé.","🧣",""],
+      ["2. Quần áo & Giày","rukavice","Găng tay (xỏ ngón)","LẠNH","Mrznou mi ruce, potřebuju rukavice.","Tay mình cóng quá, mình cần găng tay.","🧤",""],
+      ["2. Quần áo & Giày","palčáky","Găng tay bao (hình bàn tay)","LẠNH","Děti v zimě nosí teplé palčáky.","Trẻ con mùa đông đeo găng tay bao ấm áp.","🧤",""],
+      ["2. Quần áo & Giày","čepice","Mũ len mùa đông","LẠNH","V lednu bez čepice nevycházím.","Tháng Một mà không đội mũ len thì mình không ra ngoài đâu.","🧢","kulich"],
+      ["2. Quần áo & Giày","kozačky","Giày bốt cao cổ (nữ)","LẠNH","Ke kabátu se skvěle hodí kozačky.","Bốt cao cổ phối với áo măng tô rất hợp.","👢",""],
+      ["2. Quần áo & Giày","zimní boty","Giày mùa đông","LẠNH","Zimní boty nesmí klouzat na sněhu.","Giày mùa đông không được trơn trượt trên tuyết.","🥾",""],
+      ["2. Quần áo & Giày","pohorky","Giày leo núi / Bốt dã ngoại","LẠNH","Na hory si vždycky beru pohorky.","Đi lên núi mình luôn mang giày leo núi.","🥾",""],
+      ["2. Quần áo & Giày","punčocháče","Quần tất","LẠNH","Pod sukni v zimě nosím teplé punčocháče.","Mùa đông mặc váy mình hay mặc thêm quần tất ấm.","🧦",""],
+      ["2. Quần áo & Giày","termo prádlo","Quần áo giữ nhiệt","LẠNH","Na lyže je nutné termo prádlo.","Đi trượt tuyết nhất định phải có đồ giữ nhiệt.","👕",""],
+      ["2. Quần áo & Giày","tlusté ponožky","Tất dày mùa đông","LẠNH","Večer si obuju tlusté ponožky.","Buổi tối mình đi tất dày cho ấm chân.","🧦",""],
+      ["2. Quần áo & Giày","kalhoty","Quần dài","CHUNG","Koupil jsem si nové hnědé kalhoty.","Mình mới mua một chiếc quần dài màu nâu.","👖",""],
+      ["2. Quần áo & Giày","džíny","Quần bò / Quần jeans","CHUNG","Džíny se hodí skoro ke všemu.","Quần jeans hợp với hầu hết mọi kiểu đồ.","👖","rifle"],
+      ["2. Quần áo & Giày","legíny","Quần legging","CHUNG","Na sport jsou nejlepší legíny.","Tập thể thao thì quần legging là thoải mái nhất.","👖",""],
+      ["2. Quần áo & Giày","košile","Áo sơ mi","CHUNG","Na zkoušku si vezmu čistou košili.","Đi thi mình sẽ mặc một chiếc áo sơ mi gọn gàng.","👔",""],
+      ["2. Quần áo & Giày","sako","Áo vest ngoài (Blazer)","CHUNG","K džínám si vzal elegantní sako.","Anh ấy mặc áo blazer thanh lịch với quần jeans.","🧥",""],
+      ["2. Quần áo & Giày","oblek","Bộ vest / Com-lê","CHUNG","Na svatbu si musím obléct oblek.","Đi đám cưới mình phải mặc bộ vest.","🤵",""],
+      ["2. Quần áo & Giày","kravata","Cà vạt","CHUNG","Umíš uvázat kravatu?","Bạn có biết thắt cà vạt không?","👔",""],
+      ["2. Quần áo & Giày","pásek","Thắt lưng / Dây nịt","CHUNG","Potřebuju kožený pásek ke kalhotám.","Mình cần một chiếc thắt lưng da để đeo với quần.","🪢","opasek"],
+      ["2. Quần áo & Giày","spodní prádlo","Đồ lót","CHUNG","Na cestu si sbal dost spodního prádla.","Đi du lịch nhớ xếp đủ đồ lót nhé.","🩲",""],
+      ["2. Quần áo & Giày","podprsenka","Áo ngực","CHUNG","Bavlněná podprsenka je nejpohodlnější.","Áo ngực cotton mặc thoải mái nhất.","👙",""],
+      ["2. Quần áo & Giày","pyžamo","Đồ ngủ (Pijama)","CHUNG","Převléknu se do pyžama a jdu spát.","Mình thay đồ ngủ rồi đi ngủ đây.","👚",""],
+      ["2. Quần áo & Giày","župan","Áo choàng tắm","CHUNG","Po sprše se zabalím do županu.","Tắm xong mình quấn áo choàng tắm.","👘",""],
+      ["2. Quần áo & Giày","ponožky","Tất / Vớ","CHUNG","Zase jsem ztratil jednu ponožku.","Mình lại làm mất một chiếc tất nữa rồi.","🧦",""],
+      ["2. Quần áo & Giày","tenisky","Giày thể thao (Sneaker)","CHUNG","Bílé tenisky nosím skoro každý den.","Mình đi giày thể thao trắng gần như mỗi ngày.","👟","botasky"],
+      ["2. Quần áo & Giày","lodičky","Giày cao gót","CHUNG","Na ples si vzala černé lodičky.","Cô ấy đi giày cao gót màu đen đến buổi dạ hội.","👠",""],
+      ["2. Quần áo & Giày","polobotky","Giày tây / Giày da thấp cổ","CHUNG","K obleku patří lesklé polobotky.","Mặc vest thì phải đi cùng giày tây bóng loáng.","👞",""],
+      ["2. Quần áo & Giày","gumáky","Ủng đi mưa","CHUNG","Když prší v lese, beru si gumáky.","Khi trời mưa trong rừng, mình đi ủng cao su.","🥾","holínky"],
+
+      // === 3. TÍNH CÁCH (50) ===
+      ["3. Tính cách","hodný","Hiền lành / Tốt bụng","Trái nghĩa: zlý (xấu tính / dữ)","Jsi na mě vždycky moc hodný.","Anh lúc nào cũng rất tốt với em.","",""],
+      ["3. Tính cách","milý","Dễ thương / Tử tế","Dạng nữ: milá (dễ thương)","Tvoje sestra je strašně milá.","Chị gái bạn cực kỳ dễ thương.","",""],
+      ["3. Tính cách","přátelský","Thân thiện","Dạng nữ: přátelská (thân thiện)","Lidé v tomhle městě jsou přátelští.","Mọi người ở thành phố này rất thân thiện.","",""],
+      ["3. Tính cách","veselý","Vui vẻ","Trái nghĩa: smutný (buồn bã)","Je to pořád veselý člověk.","Đó là một người lúc nào cũng vui vẻ.","",""],
+      ["3. Tính cách","vtipný","Hài hước","Dạng nữ: vtipná (hài hước)","Můj kolega je hrozně vtipný.","Đồng nghiệp của mình siêu hài hước.","",""],
+      ["3. Tính cách","chytrý","Thông minh / Lanh lợi","Trái nghĩa: hloupý (ngốc nghếch)","Ona je moc chytrá a rychle se učí.","Cô ấy rất thông minh và học nhanh.","","inteligentní"],
+      ["3. Tính cách","pracovitý","Chăm chỉ","Trái nghĩa: líný (lười biếng)","Je velmi pracovitý a cílevědomý.","Anh ấy rất chăm chỉ và có mục tiêu rõ ràng.","","pilný"],
+      ["3. Tính cách","líný","Lười biếng","Trái nghĩa: pracovitý (chăm chỉ)","V neděli jsem občas trochu líný.","Chủ nhật thỉnh thoảng mình cũng hơi lười một chút.","",""],
+      ["3. Tính cách","spolehlivý","Đáng tin cậy","Trái nghĩa: nespolehlivý (không đáng tin)","Je to spolehlivý kamarád.","Đó là một người bạn đáng tin cậy.","",""],
+      ["3. Tính cách","upřímný","Chân thành / Thật thà","Dạng nữ: upřímná (chân thành)","Cením si toho, že jsi ke mně upřímný.","Em trân trọng việc anh luôn chân thành với em.","",""],
+      ["3. Tính cách","věrný","Chung thủy / Trung thành","Dạng nữ: věrná (chung thủy)","Pes je věrný přítel člověka.","Chó là người bạn trung thành của con người.","",""],
+      ["3. Tính cách","štědrý","Hào phóng / Rộng rãi","Trái nghĩa: lakomý (keo kiệt)","Babička je k nám vždycky štědrá.","Bà lúc nào cũng hào phóng với chúng tôi.","",""],
+      ["3. Tính cách","lakomý","Keo kiệt / Bủn xỉn","Trái nghĩa: štědrý (hào phóng)","Nikdo nemá rád lakomé lidi.","Chẳng ai thích những người keo kiệt cả.","",""],
+      ["3. Tính cách","skromný","Khiêm tốn","Dạng nữ: skromná (khiêm tốn)","I když je úspěšný, zůstal skromný.","Dù thành công nhưng anh ấy vẫn rất khiêm tốn.","",""],
+      ["3. Tính cách","sebevědomý","Tự tin","Trái nghĩa: nejistý (thiếu tự tin)","U pohovoru musíš působit sebevědomě.","Khi đi phỏng vấn bạn phải thể hiện sự tự tin.","",""],
+      ["3. Tính cách","stydlivý","Nhút nhát / Hay ngại","Dạng nữ: stydlivá (nhút nhát)","Jako malý jsem byl dost stydlivý.","Hồi nhỏ mình khá là nhút nhát.","","plachý"],
+      ["3. Tính cách","tichý","Ít nói / Trầm tính","Trái nghĩa: hlučný (ồn ào)","Náš nový soused je velmi tichý.","Hàng xóm mới của chúng tôi rất trầm tính.","",""],
+      ["3. Tính cách","hlučný","Ồn ào","Trái nghĩa: tichý (yên tĩnh / ít nói)","V té restauraci byli dost hluční hosté.","Trong nhà hàng đó có mấy vị khách khá ồn ào.","",""],
+      ["3. Tính cách","klidný","Điềm tĩnh / Bình tĩnh","Trái nghĩa: nervózní (lo lắng)","Mám rád, že zůstáváš vždycky klidný.","Mình thích việc bạn luôn giữ được sự bình tĩnh.","",""],
+      ["3. Tính cách","nervózní","Hay lo lắng / Căng thẳng","Tính từ đuôi -í dùng chung cho mọi giống","Před zkouškou jsem vždycky nervózní.","Trước kỳ thi mình lúc nào cũng căng thẳng.","",""],
+      ["3. Tính cách","trpělivý","Kiên nhẫn","Trái nghĩa: netrpělivý (nóng vội)","Učitelka je s námi moc trpělivá.","Cô giáo rất kiên nhẫn với chúng mình.","",""],
+      ["3. Tính cách","netrpělivý","Nóng vội / Thiếu kiên nhẫn","Trái nghĩa: trpělivý (kiên nhẫn)","Nebuď tak netrpělivý, už jdu!","Đừng nóng vội thế, mình ra ngay đây!","",""],
+      ["3. Tính cách","odvážný","Dũng cảm","Trái nghĩa: zbabělý (hèn nhát)","To bylo od tebe moc odvážné rozhodnutí.","Đó là một quyết định rất dũng cảm của bạn.","","statečný"],
+      ["3. Tính cách","zbabělý","Hèn nhát","Trái nghĩa: odvážný (dũng cảm)","Utekl, protože je zbabělý.","Hắn bỏ chạy vì hắn hèn nhát.","",""],
+      ["3. Tính cách","pečlivý","Cẩn thận / Tỉ mỉ","Dạng nữ: pečlivá (cẩn thận / tỉ mỉ)","Při práci na nehtech je moc pečlivá.","Khi làm nail cô ấy rất tỉ mỉ.","",""],
+      ["3. Tính cách","nepořádný","Bừa bộn / Cẩu thả","Trái nghĩa: pořádný (gọn gàng / ngăn nắp)","Můj brácha má nepořádný pokoj.","Phòng em trai mình bừa bộn lắm.","",""],
+      ["3. Tính cách","přesný","Đúng giờ / Chính xác","Dạng nữ: přesná (đúng giờ)","Vždycky chodí přesně na čas.","Anh ấy lúc nào cũng đến đúng giờ.","","dochvilný"],
+      ["3. Tính cách","kreativní","Sáng tạo","Tính từ đuôi -í dùng chung cho mọi giống","Máš fakt kreativní nápady.","Bạn có những ý tưởng thực sự sáng tạo.","","tvůrčí"],
+      ["3. Tính cách","zvědavý","Tò mò","Dạng nữ: zvědavá (tò mò)","Jsem zvědavý, co dostanu k narozeninám.","Mình tò mò không biết sinh nhật sẽ được tặng gì.","",""],
+      ["3. Tính cách","tvrdohlavý","Bướng bỉnh / Cứng đầu","Dạng nữ: tvrdohlavá (bướng bỉnh)","Občas jsi trochu tvrdohlavá, ale roztomilá.","Thỉnh thoảng em hơi bướng một chút nhưng vẫn đáng yêu.","",""],
+      ["3. Tính cách","sobecký","Ích kỷ","Dạng nữ: sobecká (ích kỷ)","Nemám rád sobecké chování.","Mình không thích cách cư xử ích kỷ.","",""],
+      ["3. Tính cách","žárlivý","Hay ghen","Dạng nữ: žárlivá (hay ghen)","Jsem jen malinko žárlivý.","Anh chỉ hơi ghen một xíu thôi.","",""],
+      ["3. Tính cách","zlý","Hung dữ / Xấu tính","Trái nghĩa: hodný (hiền lành / tốt bụng)","Ten pes není zlý, jen štěká.","Con chó đó không dữ đâu, nó chỉ sủa thôi.","",""],
+      ["3. Tính cách","přísný","Nghiêm khắc","Dạng nữ: přísná (nghiêm khắc)","Měli jsme přísného učitele češtiny.","Chúng mình từng có một thầy giáo tiếng Séc nghiêm khắc.","",""],
+      ["3. Tính cách","citlivý","Nhạy cảm / Tình cảm","Dạng nữ: citlivá (nhạy cảm)","Je moc citlivá a snadno se rozpláče.","Cô ấy rất nhạy cảm và dễ khóc.","",""],
+      ["3. Tính cách","romantický","Lãng mạn","Dạng nữ: romantická (lãng mạn)","Udělal mi moc romantický dárek.","Anh ấy làm cho mình một món quà rất lãng mạn.","",""],
+      ["3. Tính cách","optimistický","Lạc quan","Trái nghĩa: pesimistický (bi quan)","Snažím se být vždycky optimistický.","Mình luôn cố gắng sống lạc quan.","",""],
+      ["3. Tính cách","pesimistický","Bi quan","Trái nghĩa: optimistický (lạc quan)","Nebuď tak pesimistický, to vyjde!","Đừng bi quan thế, mọi chuyện sẽ ổn thôi!","",""],
+      ["3. Tính cách","otevřený","Cởi mở","Trái nghĩa: uzavřený (khép kín)","Je otevřený novým zkušenostem.","Anh ấy rất cởi mở với những trải nghiệm mới.","",""],
+      ["3. Tính cách","uzavřený","Khép kín / Hướng nội","Trái nghĩa: otevřený (cởi mở)","Zpočátku působí uzavřeně.","Ban đầu nhìn anh ấy có vẻ hơi khép kín.","",""],
+      ["3. Tính cách","ochotný","Sẵn lòng giúp đỡ / Nhiệt tình","Dạng nữ: ochotná (nhiệt tình)","Prodavačka byla moc ochotná.","Cô nhân viên bán hàng rất nhiệt tình.","",""],
+      ["3. Tính cách","zdvořilý","Lịch sự","Trái nghĩa: nezdvořilý (bất lịch sự)","Je to dobře vychovaný a zdvořilý kluk.","Đó là một chàng trai được dạy dỗ tốt và lịch sự.","","slušný"],
+      ["3. Tính cách","drsný","Thô lỗ / Láo","Dạng nữ: drsná (thô lỗ)","Nemám rád drzé a drsné lidi.","Mình không thích những người thô lỗ, hỗn láo.","","drzý"],
+      ["3. Tính cách","ambiciózní","Có tham vọng","Tính từ đuôi -í dùng chung cho mọi giống","Je mladý a velmi ambiciózní.","Anh ấy còn trẻ và rất có tham vọng.","",""],
+      ["3. Tính cách","zodpovědný","Có trách nhiệm","Trái nghĩa: nezodpovědný (vô trách nhiệm)","Je to zodpovědný zaměstnanec.","Đó là một nhân viên có trách nhiệm.","","odpovědný"],
+      ["3. Tính cách","nezodpovědný","Vô trách nhiệm","Trái nghĩa: zodpovědný (có trách nhiệm)","Bylo nezodpovědné to nechat na poslední chvíli.","Để đến phút chót mới làm là rất vô trách nhiệm.","",""],
+      ["3. Tính cách","tolerantní","Bao dung / Dễ thông cảm","Tính từ đuôi -í dùng chung cho mọi giống","Rodiče jsou ke mně docela tolerantní.","Bố mẹ mình khá dễ thông cảm với mình.","",""],
+      ["3. Tính cách","empatický","Biết đồng cảm","Dạng nữ: empatická (biết đồng cảm)","Dobrý psycholog musí být empatický.","Một nhà tâm lý giỏi phải biết đồng cảm.","",""],
+      ["3. Tính cách","náladový","Sớm nắng chiều mưa / Thất thường","Dạng nữ: náladová (thất thường)","Když má hlad, je trochu náladový.","Lúc đói anh ấy hơi thất thường một chút.","",""],
+      ["3. Tính cách","vážný","Nghiêm túc","Dạng nữ: vážná (nghiêm túc)","Proč se dneska tváříš tak vážně?","Sao hôm nay trông mặt bạn nghiêm túc thế?","",""],
+
+      // === 4. NGHỀ NGHIỆP (50) ===
+      ["4. Nghề nghiệp","lékař","Bác sĩ","Dạng nữ: lékařka (nữ bác sĩ) • Thân mật: doktor","Musím zítra jít k lékaři.","Ngày mai mình phải đi khám bác sĩ.","","doktor|lékařka"],
+      ["4. Nghề nghiệp","zdravotní sestra","Y tá / Điều dưỡng","Thân mật: sestřička (cô y tá)","Zdravotní sestra byla moc milá.","Cô y tá rất dễ thương.","","sestřička"],
+      ["4. Nghề nghiệp","učitel","Giáo viên","Dạng nữ: učitelka (cô giáo)","Naše učitelka češtiny skvěle vysvětluje.","Cô giáo tiếng Séc của chúng mình giảng bài rất hay.","","učitelka"],
+      ["4. Nghề nghiệp","student","Sinh viên","Dạng nữ: studentka (nữ sinh viên)","Jsem student na univerzitě v Praze.","Mình là sinh viên đại học ở Praha.","","studentka"],
+      ["4. Nghề nghiệp","programátor","Lập trình viên","Dạng nữ: programátorka (nữ lập trình viên)","Programátor vytváří weby a aplikace.","Lập trình viên tạo ra các trang web và ứng dụng.","","programátorka"],
+      ["4. Nghề nghiệp","inženýr","Kỹ sư","Dạng nữ: inženýrka (nữ kỹ sư)","Můj strýc je stavební inženýr.","Chú mình là kỹ sư xây dựng.","","inženýrka"],
+      ["4. Nghề nghiệp","právník","Luật sư","Dạng nữ: právnička (nữ luật sư)","Poradili jsme se s dobrým právníkem.","Chúng tôi đã tham khảo ý kiến một luật sư giỏi.","","právnička|advokát"],
+      ["4. Nghề nghiệp","účetní","Kế toán","Dùng chung cho cả nam và nữ","Účetní nám připravuje daně.","Kế toán đang làm thuế cho chúng tôi.","",""],
+      ["4. Nghề nghiệp","prodavač","Nhân viên bán hàng","Dạng nữ: prodavačka (nữ bán hàng)","Prodavačka mi doporučila tuhle velikost.","Nhân viên bán hàng gợi ý cho mình cỡ này.","","prodavačka"],
+      ["4. Nghề nghiệp","pokladní","Thu ngân","Dùng chung cho cả nam và nữ","U pokladny seděla rychlá pokladní.","Ở quầy thanh toán có cô thu ngân làm rất nhanh.","",""],
+      ["4. Nghề nghiệp","číšník","Phục vụ bàn (nam)","Dạng nữ: servírka (nữ phục vụ bàn)","Číšník nám přinesl jídelní lístek.","Anh phục vụ mang thực đơn ra cho chúng tôi.","","servírka"],
+      ["4. Nghề nghiệp","kuchař","Đầu bếp","Dạng nữ: kuchařka (nữ đầu bếp)","Ten kuchař vaří úžasnou polévku.","Người đầu bếp đó nấu món súp ngon tuyệt.","","kuchařka"],
+      ["4. Nghề nghiệp","pekař","Thợ làm bánh","Dạng nữ: pekařka (nữ thợ làm bánh)","Pekař vstává každý den ve čtyři ráno.","Thợ làm bánh dậy lúc 4 giờ sáng mỗi ngày.","","pekařka"],
+      ["4. Nghề nghiệp","řidič","Tài xế / Lái xe","Dạng nữ: řidička (nữ tài xế)","Řidič tramvaje nám počkal.","Bác tài xế xe điện đã đợi chúng mình.","","řidička"],
+      ["4. Nghề nghiệp","policista","Cảnh sát","Dạng nữ: policistka (nữ cảnh sát)","Policista řídil dopravu na křižovatce.","Cảnh sát đang điều tiết giao thông ở ngã tư.","","policistka"],
+      ["4. Nghề nghiệp","hasič","Lính cứu hỏa","Dạng nữ: hasička (nữ lính cứu hỏa)","Hasiči přijeli během pěti minut.","Lính cứu hỏa đã có mặt trong vòng 5 phút.","",""],
+      ["4. Nghề nghiệp","voják","Bộ đội / Quân nhân","Dạng nữ: vojačka (nữ quân nhân)","Jeho dědeček byl voják.","Ông nội anh ấy từng là bộ đội.","",""],
+      ["4. Nghề nghiệp","pilot","Phi công","Dạng nữ: pilotka (nữ phi công)","Pilot oznámil, že za chvíli přistaneme.","Phi công thông báo chúng ta sắp hạ cánh.","","pilotka"],
+      ["4. Nghề nghiệp","letuška","Tiếp viên hàng không (nữ)","Dạng nam: stevard (nam tiếp viên)","Letuška nám nabídla kávu a vodu.","Nữ tiếp viên mời chúng tôi cà phê và nước lọc.","","stevard"],
+      ["4. Nghề nghiệp","manikérka","Thợ làm nail (nữ)","Dạng nam: manikér (nam thợ nail)","Manikérka udělala krásné gelové nehty.","Chị thợ nail làm bộ móng gel rất đẹp.","","manikér"],
+      ["4. Nghề nghiệp","kadeřník","Thợ cắt tóc","Dạng nữ: kadeřnice (nữ thợ cắt tóc)","Jdu zítra ke kadeřníkovi.","Ngày mai mình đi cắt tóc.","","kadeřnice"],
+      ["4. Nghề nghiệp","kosmetička","Chuyên viên làm đẹp / Spa","Danh từ giống cái","Kosmetička mi doporučila dobrý krém.","Chuyên viên spa giới thiệu cho mình một loại kem tốt.","",""],
+      ["4. Nghề nghiệp","architekt","Kiến trúc sư","Dạng nữ: architektka (nữ kiến trúc sư)","Architekt navrhl moderní dům.","Kiến trúc sư đã thiết kế một ngôi nhà hiện đại.","","architektka"],
+      ["4. Nghề nghiệp","designér","Nhà thiết kế","Dạng nữ: designérka (nữ thiết kế)","Pracuje jako grafický designér.","Anh ấy làm nghề thiết kế đồ họa.","","designérka"],
+      ["4. Nghề nghiệp","fotograf","Nhiếp ảnh gia","Dạng nữ: fotografka (nữ nhiếp ảnh gia)","Fotograf udělal nádherné fotky ze svatby.","Nhiếp ảnh gia đã chụp những bức ảnh cưới tuyệt đẹp.","","fotografka"],
+      ["4. Nghề nghiệp","novinář","Nhà báo","Dạng nữ: novinářka (nữ nhà báo)","Novinář napsal zajímavý článek.","Nhà báo đã viết một bài báo rất thú vị.","","novinářka"],
+      ["4. Nghề nghiệp","překladatel","Biên dịch viên","Dạng nữ: překladatelka (nữ biên dịch)","Překladatelka přeložila smlouvu do češtiny.","Nữ biên dịch viên đã dịch hợp đồng sang tiếng Séc.","","překladatelka"],
+      ["4. Nghề nghiệp","herec","Diễn viên","Dạng nữ: herečka (nữ diễn viên)","Jiřina Bohdalová je slavná česká herečka.","Jiřina Bohdalová là nữ diễn viên nổi tiếng của Séc.","","herečka"],
+      ["4. Nghề nghiệp","zpěvák","Ca sĩ","Dạng nữ: zpěvačka (nữ ca sĩ)","Můj oblíbený zpěvák má v létě koncert.","Ca sĩ yêu thích của mình có buổi hòa nhạc vào mùa hè.","","zpěvačka"],
+      ["4. Nghề nghiệp","hudebník","Nhạc sĩ / Nhạc công","Dạng nữ: hudebnice (nữ nhạc công)","Hudebník hraje na kytaru a klavír.","Người nhạc công chơi đàn guitar và piano.","","hudebnice"],
+      ["4. Nghề nghiệp","malíř","Họa sĩ / Thợ sơn","Dạng nữ: malířka (nữ họa sĩ)","Malíř namaloval obraz Prahy.","Họa sĩ đã vẽ một bức tranh về Praha.","","malířka"],
+      ["4. Nghề nghiệp","spisovatel","Nhà văn","Dạng nữ: spisovatelka (nữ nhà văn)","Spisovatel vydal novou knihu.","Nhà văn vừa xuất bản một cuốn sách mới.","","spisovatelka"],
+      ["4. Nghề nghiệp","sportovec","Vận động viên","Dạng nữ: sportovkyně (nữ vận động viên)","Je profesionální sportovec.","Anh ấy là vận động viên chuyên nghiệp.","","sportovkyně"],
+      ["4. Nghề nghiệp","trenér","Huấn luyện viên","Dạng nữ: trenérka (nữ huấn luyện viên)","Trenér nám ukázal nové cviky.","Huấn luyện viên đã chỉ cho chúng tôi các bài tập mới.","","trenérka"],
+      ["4. Nghề nghiệp","vědec","Nhà khoa học","Dạng nữ: vědkyně (nữ nhà khoa học)","Vědec pracuje v laboratoři.","Nhà khoa học làm việc trong phòng thí nghiệm.","","vědkyně"],
+      ["4. Nghề nghiệp","psycholog","Nhà tâm lý học","Dạng nữ: psycholožka (nữ tâm lý học)","Psycholog pomáhá lidem se stresem.","Nhà tâm lý giúp mọi người vượt qua căng thẳng.","","psycholožka"],
+      ["4. Nghề nghiệp","zubař","Nha sĩ","Dạng nữ: zubařka (nữ nha sĩ)","Chodím k zubaři dvakrát ročně.","Mình đi khám nha sĩ hai lần một năm.","","zubařka"],
+      ["4. Nghề nghiệp","lékárník","Dược sĩ","Dạng nữ: lékárnice (nữ dược sĩ)","Lékárnice mi poradila kapky na kašel.","Cô dược sĩ tư vấn cho mình thuốc nhỏ trị ho.","","lékárnice"],
+      ["4. Nghề nghiệp","veterinář","Bác sĩ thú y","Dạng nữ: veterinářka (nữ bác sĩ thú y)","Vzali jsme psa k veterináři.","Chúng tôi đã đưa chú chó đến bác sĩ thú y.","","veterinářka"],
+      ["4. Nghề nghiệp","manažer","Quản lý (Manager)","Dạng nữ: manažerka (nữ quản lý)","Manažer vede celý tým.","Người quản lý dẫn dắt cả đội.","","manažerka"],
+      ["4. Nghề nghiệp","ředitel","Giám đốc","Dạng nữ: ředitelka (nữ giám đốc)","Ředitelka firmy svolala poradu.","Nữ giám đốc công ty đã triệu tập cuộc họp.","","ředitelka"],
+      ["4. Nghề nghiệp","sekretářka","Thư ký","Dạng nam: sekretář (nam thư ký)","Sekretářka domluvila schůzku na pondělí.","Cô thư ký đã hẹn lịch họp vào thứ Hai.","","sekretář"],
+      ["4. Nghề nghiệp","recepční","Lễ tân","Dùng chung cho cả nam và nữ","Recepční nám dala klíč od pokoje.","Nhân viên lễ tân đã đưa chìa khóa phòng cho chúng tôi.","",""],
+      ["4. Nghề nghiệp","realitní makléř","Môi giới bất động sản","Dạng nữ: realitní makléřka (nữ môi giới)","Realitní makléř nám ukázal dva byty.","Môi giới bất động sản đã dẫn chúng tôi xem hai căn hộ.","","makléř"],
+      ["4. Nghề nghiệp","zedník","Thợ xây","Danh từ giống đực","Zedník opravil starou zeď.","Thợ xây đã sửa lại bức tường cũ.","",""],
+      ["4. Nghề nghiệp","elektrikář","Thợ điện","Danh từ giống đực","Zavolali jsme elektrikáře kvůli zásuvce.","Chúng tôi đã gọi thợ điện vì ổ cắm bị hỏng.","",""],
+      ["4. Nghề nghiệp","instalatér","Thợ sửa ống nước","Danh từ giống đực","Instalatér spravil kapající kohoutek.","Thợ sửa ống nước đã sửa vòi nước bị rỉ.","",""],
+      ["4. Nghề nghiệp","automechanik","Thợ sửa ô tô","Danh từ giống đực","Automechanik zkontroloval brzdy.","Thợ sửa ô tô đã kiểm tra hệ thống phanh.","",""],
+      ["4. Nghề nghiệp","zahradník","Người làm vườn","Dạng nữ: zahradnice (nữ làm vườn)","Zahradník zasadil nové květiny.","Người làm vườn đã trồng thêm hoa mới.","","zahradnice"],
+      ["4. Nghề nghiệp","uklízečka","Nhân viên dọn dẹp / Lao công","Dạng nam: uklízeč (nam lao công)","Uklízečka uklízí kanceláře každé ráno.","Cô lao công dọn dẹp văn phòng mỗi sáng.","","uklízeč"],
+
+      // === 5. ĐỊNH LƯỢNG CÁCH 2 (50) ===
+      ["5. Định lượng C2","hodně","Nhiều","C2 ít: hodně vody (nhiều nước) • C2 nhiều: hodně lidí (nhiều người)","Mám dnes hodně práce a hodně nápadů.","Hôm nay mình có nhiều việc và nhiều ý tưởng.","","mnoho"],
+      ["5. Định lượng C2","málo","Ít","C2 ít: málo času (ít thời gian) • C2 nhiều: málo aut (ít xe)","Mám málo času a málo peněz.","Mình có ít thời gian và ít tiền.","",""],
+      ["5. Định lượng C2","moc","Quá nhiều / Rất nhiều","Đi với cả C2 số ít và C2 số nhiều","V polévce je moc soli.","Trong súp có quá nhiều muối.","",""],
+      ["5. Định lượng C2","trochu","Một chút","Chủ yếu đi với C2 số ít (danh từ không đếm được)","Dej mi prosím trochu cukru.","Cho mình xin một chút đường nhé.","","trošku"],
+      ["5. Định lượng C2","dost","Đủ","C2 ít: dost jídla (đủ đồ ăn) • C2 nhiều: dost židlí (đủ ghế)","Máme doma dost mléka i dost vajec.","Ở nhà mình có đủ sữa và đủ trứng rồi.","","dostatek"],
+      ["5. Định lượng C2","několik","Vài / Một vài","Luôn đi với C2 số nhiều (đếm được)","Koupil jsem několik jablek.","Mình đã mua vài quả táo.","",""],
+      ["5. Định lượng C2","pár","Một vài / Một đôi","Luôn đi với C2 số nhiều (đếm được)","Počkej jen pár minut!","Đợi vài phút thôi nhé!","",""],
+      ["5. Định lượng C2","spousta","Rất nhiều / Hàng đống","C2 ít: spousta sněhu (rất nhiều tuyết) • C2 nhiều: spousta knih (rất nhiều sách)","V Praze je spousta turistů.","Ở Praha có rất nhiều khách du lịch.","",""],
+      ["5. Định lượng C2","hromada","Một đống","Đi với cả C2 số ít và C2 số nhiều","Na stole leží hromada papírů.","Trên bàn có cả một đống giấy tờ.","",""],
+      ["5. Định lượng C2","většina","Phần lớn / Đa số","Đi với cả C2 số ít và C2 số nhiều","Většina studentů bydlí na koleji.","Phần lớn sinh viên sống ở ký túc xá.","",""],
+      ["5. Định lượng C2","polovina","Một nửa (1/2)","Đi với cả C2 số ít và C2 số nhiều","Snědl jsem polovinu koláče.","Mình đã ăn hết một nửa cái bánh.","","půl"],
+      ["5. Định lượng C2","čtvrtina","Một phần tư (1/4)","Đi với cả C2 số ít và C2 số nhiều","Přidej čtvrtinu másla.","Thêm một phần tư miếng bơ vào nhé.","","čtvrt"],
+      ["5. Định lượng C2","třetina","Một phần ba (1/3)","Đi với cả C2 số ít và C2 số nhiều","Třetina lidí přišla pozdě.","Một phần ba số người đã đến muộn.","",""],
+      ["5. Định lượng C2","zbytek","Phần còn lại","Đi với cả C2 số ít và C2 số nhiều","Zbytek polévky dám do lednice.","Phần súp còn lại mình sẽ cất vào tủ lạnh.","",""],
+      ["5. Định lượng C2","kus","Một miếng / Một cái","C2 ít: kus masa (miếng thịt) • C2 nhiều: pět kusů (5 cái)","Koupil jsem velký kus sýra.","Mình đã mua một miếng phô mai lớn.","",""],
+      ["5. Định lượng C2","kousek","Một miếng nhỏ","C2 ít: kousek dortu (một miếng bánh kem nhỏ)","Dáš si kousek čokolády?","Bạn ăn một miếng sô-cô-la nhỏ không?","",""],
+      ["5. Định lượng C2","plátek","Một lát mỏng","C2 ít: plátek šunky (lát thịt nguội) / sýra (phô mai)","Na chleba si dám dva plátky šunky.","Mình sẽ kẹp hai lát thịt nguội vào bánh mì.","",""],
+      ["5. Định lượng C2","hrst","Một nắm tay","C2 ít: hrst rýže (nắm gạo) • C2 nhiều: hrst ořechů (nắm hạt)","Do kaše přidej hrst borůvek.","Thêm một nắm việt quất vào cháo yến mạch nhé.","",""],
+      ["5. Định lượng C2","špetka","Một nhúm nhỏ (gia vị)","C2 ít: špetka soli (một nhúm muối)","Stačí jen špetka soli a pepře.","Chỉ cần một nhúm muối và tiêu là đủ.","",""],
+      ["5. Định lượng C2","kapka","Một giọt","C2 ít: kapka vody (giọt nước) / oleje (dầu ăn)","Přidej pár kapek citronu.","Thêm vài giọt nước cốt chanh vào nhé.","",""],
+      ["5. Định lượng C2","gram","Gam (g)","C2 ít: 100 gramů mouky (100 gam bột mì)","Potřebuju 200 gramů rýže.","Mình cần 200 gam gạo.","",""],
+      ["5. Định lượng C2","deko","Lạng nhỏ 10g (hay dùng ở Séc)","C2 ít: 20 deka šunky (200g thịt nguội)","Prosím 15 deka eidamu.","Cho tôi 150 gam phô mai Eidam nhé.","","dekagram"],
+      ["5. Định lượng C2","kilo","Ký / Kilôgam (kg)","C2 ít: kilo masa (ký thịt) • C2 nhiều: kilo jablek (ký táo)","Koupila jsem kilo brambor a kilo masa.","Mình đã mua một ký khoai tây và một ký thịt.","","kilogram"],
+      ["5. Định lượng C2","tuna","Tấn","Đi với cả C2 số ít và C2 số nhiều","Na stavbu přivezli tunu písku.","Họ chở một tấn cát tới công trường.","",""],
+      ["5. Định lượng C2","mililitr","Mililít (ml)","C2 ít: 250 mililitrů mléka (250 ml sữa)","Nalij tam 200 mililitrů vody.","Đổ vào đó 200 ml nước.","",""],
+      ["5. Định lượng C2","deci","Đề-xi-lít 100ml (hay gọi rượu/nước)","C2 ít: dvě deci vína (200 ml rượu vang)","Dám si dvě deci bílého vína.","Tôi gọi 200 ml rượu vang trắng.","","decilitr"],
+      ["5. Định lượng C2","litr","Lít (l)","C2 ít: litr mléka (một lít sữa)","Kup prosím dva litry mléka.","Mua giúp mình hai lít sữa nhé.","",""],
+      ["5. Định lượng C2","metr","Mét (m)","C2 ít: metr látky (một mét vải)","Koupila dva metry červené látky.","Cô ấy đã mua hai mét vải đỏ.","",""],
+      ["5. Định lượng C2","láhev","Chai","C2 ít: láhev vody (chai nước) / vína (rượu vang)","Vezmeme si láhev minerálky.","Chúng ta lấy một chai nước khoáng nhé.","","lahev"],
+      ["5. Định lượng C2","sklenice","Ly / Cốc thủy tinh / Lọ","C2 ít: sklenice džusu (ly nước ép) • C2 nhiều: sklenice okurek (lọ dưa chuột)","Dáš si sklenici studené vody?","Bạn uống một ly nước lạnh không?","",""],
+      ["5. Định lượng C2","hrnek","Cốc có quai (Mug)","C2 ít: hrnek čaje (cốc trà) / kakaa (ca cao)","Ráno piju velký hrnek kávy.","Buổi sáng mình uống một cốc cà phê lớn.","",""],
+      ["5. Định lượng C2","šálek","Tách (trà / cà phê)","C2 ít: šálek espressa (tách cà phê espresso)","Dala si malý šálek zeleného čaje.","Cô ấy gọi một tách trà xanh nhỏ.","",""],
+      ["5. Định lượng C2","talíř","Đĩa / Tô (đồ ăn)","C2 ít: talíř polévky (một đĩa/tô súp)","Snědl jsem celý talíř polévky.","Mình đã ăn hết cả một đĩa/tô súp.","",""],
+      ["5. Định lượng C2","miska","Bát / Tô","C2 ít: miska rýže (bát cơm) • C2 nhiều: miska jahod (bát dâu)","Na snídani mám misku jogurtu s ovocem.","Bữa sáng mình ăn một bát sữa chua với hoa quả.","",""],
+      ["5. Định lượng C2","lžíce","Thìa canh / Muỗng lớn","C2 ít: lžíce oleje (thìa dầu) / medu (mật ong)","Přidej dvě lžíce olivového oleje.","Thêm hai thìa canh dầu ô liu nhé.","",""],
+      ["5. Định lượng C2","lžička","Thìa cà phê / Muỗng nhỏ","C2 ít: lžička cukru (một thìa nhỏ đường)","Do čaje si dávám lžičku medu.","Mình cho một thìa cà phê mật ong vào trà.","",""],
+      ["5. Định lượng C2","pytlík","Túi / Bịch nhỏ","C2 ít: pytlík čaje (gói trà) • C2 nhiều: pytlík bonbonů (túi kẹo)","Kup jeden pytlík rýže.","Mua một túi gạo nhé.","","sáček"],
+      ["5. Định lượng C2","balíček","Gói / Bịch đóng sẵn","C2 ít: balíček másla (gói bơ) • C2 nhiều: balíček sušenek (gói bánh quy)","V tašce mám balíček kapesníků.","Trong túi mình có một gói khăn giấy.","","balení"],
+      ["5. Định lượng C2","krabice","Hộp lớn / Thùng carton","C2 ít: krabice mléka (hộp sữa) • C2 nhiều: krabice bot (hộp giày)","V lednici je nová krabice džusu.","Trong tủ lạnh có một hộp nước ép mới.","",""],
+      ["5. Định lượng C2","krabička","Hộp nhỏ","C2 nhiều: krabička sirek (bao diêm) / cigaret (bao thuốc)","Vezmu si jídlo v krabičce.","Mình sẽ mang đồ ăn đựng trong hộp nhỏ.","",""],
+      ["5. Định lượng C2","plechovka","Lon (nước ngọt / bia)","C2 ít: plechovka koly (lon coca) / piva (lon bia)","Vypil jednu plechovku koly.","Anh ấy đã uống một lon coca.","",""],
+      ["5. Định lượng C2","konzerva","Đồ hộp (cá/thịt/đậu)","C2 ít: konzerva tuňáka (hộp cá ngừ) • C2 nhiều: konzerva fazolí (hộp đậu)","Na salát použiju konzervu kukuřice.","Mình sẽ dùng một hộp ngô đóng hộp để trộn salad.","",""],
+      ["5. Định lượng C2","kelímek","Hũ nhựa / Cốc nhựa","C2 ít: kelímek jogurtu (hũ sữa chua)","Snídám kelímek bílého jogurtu.","Mình ăn sáng bằng một hũ sữa chua trắng.","",""],
+      ["5. Định lượng C2","tuba","Tuýp (kem đánh răng / mù tạt)","C2 ít: tuba pasty (tuýp kem đánh răng)","Potřebuju novou tubu zubní pasty.","Mình cần một tuýp kem đánh răng mới.","",""],
+      ["5. Định lượng C2","kytice","Bó hoa","C2 nhiều: kytice růží (bó hoa hồng)","Koupil jí krásnou kytici růží.","Anh ấy đã mua cho cô ấy một bó hoa hồng thật đẹp.","",""],
+      ["5. Định lượng C2","bochník","Ổ bánh mì lớn","C2 ít: bochník chleba (ổ bánh mì)","V pekárně voní čerstvý bochník chleba.","Trong tiệm bánh thơm lừng mùi ổ bánh mì mới ra lò.","",""],
+      ["5. Định lượng C2","pět","Số 5 trở lên (5, 6, 7...)","Luôn đi với C2 số nhiều: pět korun (5 cua-ron) / pět dnů (5 ngày)","Mám pět dobrých kamarádů.","Mình có năm người bạn tốt.","",""],
+      ["5. Định lượng C2","kolik","Bao nhiêu (câu hỏi)","C2 ít: kolik vody (bao nhiêu nước) • C2 nhiều: kolik lidí (bao nhiêu người)","Kolik lidí přijde na oslavu?","Có bao nhiêu người sẽ đến bữa tiệc?","",""],
+      ["5. Định lượng C2","tolik","Bấy nhiêu / Nhiều đến thế","C2 ít: tolik práce (nhiều việc thế) • C2 nhiều: tolik věcí (nhiều đồ thế)","Nemám tolik peněz ani tolik času.","Mình không có nhiều tiền cũng không có nhiều thời gian đến thế.","",""],
+      ["5. Định lượng C2","nedostatek","Sự thiếu hụt","C2 ít: nedostatek spánku (thiếu ngủ) • C2 nhiều: nedostatek míst (thiếu chỗ)","Nedostatek spánku škodí zdraví.","Thiếu ngủ có hại cho sức khỏe.","",""]
+    ];
+
+    // ==================== 2. DỮ LIỆU 10 BÀI ĐỌC HIỂU ĐIỀN GIỚI TỪ (CHUẨN A2) ====================
+    const READINGS = [
+      {
+        id: 1, tag: "Vztahy • A2", title: "Moje rodina a vztahy", sub: "Gia đình và các mối quan hệ của tôi",
+        text: "Bydlím {0} Praze, ale moji rodiče žijí {1} Vietnamu. Každý týden volám mámě a mluvím {2} ní o škole a o práci. O víkendu často chodím {3} kávu s kamarádkou nebo jedeme {4} výlet mimo město. Můj přítel je moc hodný a vždycky mi pomáhá, když mám problém {5} češtinou.",
+        blanks: [
+          { ans: "v", opts: ["v","na","do","u"], note: "v Praze → v + Cách 6 (ở trong thành phố)" },
+          { ans: "ve", opts: ["v","ve","na","do"], note: "ve Vietnamu → dùng 've' trước chữ V để dễ phát âm (+ Cách 6)" },
+          { ans: "s", opts: ["s","se","k","o"], note: "mluvit s ní → s + Cách 7 (nói chuyện cùng với ai)" },
+          { ans: "na", opts: ["do","na","v","u"], note: "jít na kávu → na + Cách 4 (đi uống cà phê / sự kiện)" },
+          { ans: "na", opts: ["do","v","na","po"], note: "jet na výlet → na + Cách 4 (đi dã ngoại / đi chơi)" },
+          { ans: "s", opts: ["o","s","pro","bez"], note: "problém s češtinou → s + Cách 7 (vấn đề với cái gì)" }
+        ],
+        vi: "Mình sống ở Praha, nhưng bố mẹ mình sống ở Việt Nam. Mỗi tuần mình đều gọi điện cho mẹ và nói chuyện với mẹ về trường học và công việc. Cuối tuần mình thường đi uống cà phê với bạn thân hoặc đi chơi ra ngoại ô. Bạn trai mình rất tốt bụng và luôn giúp mình mỗi khi mình gặp khó khăn với tiếng Séc."
+      },
+      {
+        id: 2, tag: "Quần áo • A2", title: "Nákup oblečení na zimu", sub: "Mua sắm quần áo cho mùa đông",
+        text: "Venku už je zima, takže dnes jdu {0} obchodního centra. Potřebuju teplý kabát {1} zimu a nové kozačky, protože moje staré boty jsou malé. V obchodě jsem našla krásný svetr {2} slevě. Zkusila jsem si ho {3} kabince a perfektně mi sedí. Nakonec jsem zaplatila kartou a šla domů {4} velkou taškou.",
+        blanks: [
+          { ans: "do", opts: ["do","na","v","k"], note: "jít do centra → do + Cách 2 (đi vào bên trong tòa nhà/trung tâm)" },
+          { ans: "na", opts: ["v","na","pro","od"], note: "kabát na zimu → na + Cách 4 (áo khoác dùng cho mùa đông)" },
+          { ans: "ve", opts: ["v","ve","na","u"], note: "ve slevě → 've' trước phụ âm s + l (+ Cách 6: đang giảm giá)" },
+          { ans: "v", opts: ["do","na","v","u"], note: "v kabince → v + Cách 6 (ở bên trong phòng thử đồ)" },
+          { ans: "s", opts: ["s","bez","od","za"], note: "s velkou taškou → s + Cách 7 (mang cùng với chiếc túi lớn)" }
+        ],
+        vi: "Ngoài trời đã lạnh rồi nên hôm nay mình đi vào trung tâm thương mại. Mình cần một chiếc áo măng tô ấm cho mùa đông và đôi bốt cao cổ mới, vì đôi giày cũ của mình bị chật. Trong cửa hàng mình tìm thấy một chiếc áo len đẹp đang giảm giá. Mình thử trong phòng thay đồ và mặc vừa in. Cuối cùng mình trả bằng thẻ và đi về nhà với một túi đồ lớn."
+      },
+      {
+        id: 3, tag: "Tính cách • A2", title: "Moje nejlepší kamarádka", sub: "Người bạn thân nhất của tôi",
+        text: "Moje nejlepší kamarádka se jmenuje Anna a známe se už {0} pěti lety. Je moc milá, upřímná a nikdy se {1} mě nezlobí. Často si povídáme {2} filmech, o módě a o našich plánech {3} budoucna. Když jsem smutná, vždycky přijde {4} mně domů a přinese kousek dortu. Jsem ráda, že můžu být {5} takovou kamarádkou.",
+        blanks: [
+          { ans: "před", opts: ["před","po","od","za"], note: "před pěti lety → před + Cách 7 (cách đây 5 năm)" },
+          { ans: "na", opts: ["na","pro","do","o"], note: "zlobit se na někoho → na + Cách 4 (tức giận với ai)" },
+          { ans: "o", opts: ["o","na","v","s"], note: "povídat si o filmech → o + Cách 6 (trò chuyện về chủ đề gì)" },
+          { ans: "do", opts: ["v","do","na","k"], note: "plány do budoucna → do + Cách 2 (kế hoạch cho tương lai)" },
+          { ans: "ke", opts: ["k","ke","do","u"], note: "přijít ke mně → 'ke' trước 'mně' (+ Cách 3: đến chỗ tôi)" },
+          { ans: "s", opts: ["s","u","od","pro"], note: "být s kamarádkou → s + Cách 7 (ở bên cạnh / cùng với bạn)" }
+        ],
+        vi: "Người bạn thân nhất của mình tên là Anna và chúng mình quen nhau từ 5 năm trước. Cô ấy rất dễ thương, chân thành và không bao giờ giận mình. Chúng mình thường trò chuyện về phim ảnh, thời trang và các kế hoạch cho tương lai. Khi mình buồn, cô ấy luôn đến nhà mình và mang theo một miếng bánh kem. Mình rất vui khi có một người bạn như vậy."
+      },
+      {
+        id: 4, tag: "Nghề nghiệp • A2", title: "Nová práce v Praze", sub: "Công việc mới ở Praha",
+        text: "Od září pracuju {0} jedné malé firmě blízko metra. Moje práce začíná {1} devět hodin ráno a končí v pět odpoledne. Můj šéf je přísný, ale férový, a mám skvělé vztahy {2} kolegy. {3} práci občas chodíme společně na večeři. Jsem unavená, ale tato práce je {4} mě skvělá zkušenost.",
+        blanks: [
+          { ans: "v", opts: ["v","na","do","u"], note: "pracovat v firmě → v + Cách 6 (làm việc trong một công ty)" },
+          { ans: "v", opts: ["na","v","o","za"], note: "v devět hodin → v + Cách 4 (vào lúc mấy giờ)" },
+          { ans: "s", opts: ["s","o","u","k"], note: "vztahy s kolegy → s + Cách 7 (mối quan hệ với đồng nghiệp)" },
+          { ans: "Po", opts: ["Před","Po","Za","Od"], note: "Po práci → po + Cách 6 (sau giờ làm việc)" },
+          { ans: "pro", opts: ["pro","na","k","do"], note: "pro mě → pro + Cách 4 (đối với tôi / cho tôi)" }
+        ],
+        vi: "Từ tháng Chín mình làm việc ở một công ty nhỏ gần ga tàu điện ngầm. Công việc của mình bắt đầu lúc 9 giờ sáng và kết thúc lúc 5 giờ chiều. Sếp mình nghiêm khắc nhưng công bằng, và mình có mối quan hệ rất tốt với các đồng nghiệp. Sau giờ làm thỉnh thoảng chúng mình đi ăn tối cùng nhau. Mình hơi mệt, nhưng công việc này là một trải nghiệm tuyệt vời cho mình."
+      },
+      {
+        id: 5, tag: "Định lượng C2 • A2", title: "Vaříme sobotní oběd", sub: "Nấu bữa trưa ngày thứ Bảy",
+        text: "V sobotu ráno jedu {0} trhu koupit čerstvou zeleninu a kilo masa. Doma nejprve umyju zeleninu {1} kuchyni a nakrájím ji na malé kousky. {2} hrnce naliju dva litry vody a přidám trochu soli. Polévka se vaří pomalu asi {3} hodinu. Nakonec dám polévku {4} stůl a všichni jíme společně.",
+        blanks: [
+          { ans: "na", opts: ["do","na","v","k"], note: "jet na trh → na + Cách 4 (đi ra chợ - không gian mở)" },
+          { ans: "v", opts: ["v","do","na","u"], note: "v kuchyni → v + Cách 6 (ở trong bếp)" },
+          { ans: "Do", opts: ["V","Na","Do","Z"], note: "Do hrnce → do + Cách 2 (đổ vào bên trong nồi)" },
+          { ans: "za", opts: ["za","po","před","o"], note: "za hodinu → za + Cách 4 (trong vòng một tiếng)" },
+          { ans: "na", opts: ["v","do","na","pod"], note: "dát na stůl → na + Cách 4 (đặt lên trên mặt bàn)" }
+        ],
+        vi: "Sáng thứ Bảy mình đi ra chợ mua rau tươi và một ký thịt. Ở nhà trước tiên mình rửa rau trong bếp và thái thành từng miếng nhỏ. Mình đổ hai lít nước vào nồi và thêm một chút muối. Nồi súp ninh nhỏ lửa xong trong khoảng một tiếng. Cuối cùng mình dọn súp lên bàn và cả nhà cùng ăn."
+      },
+      {
+        id: 6, tag: "Sức khỏe • A2", title: "Návštěva u lékaře", sub: "Đi khám bác sĩ",
+        text: "Už dva dny mě bolí hlava a mám rýmu, takže jsem šla {0} lékaři. Čekala jsem {1} čekárně asi dvacet minut. Pan doktor byl velmi milý a zeptal se mě, jaké mám problémy. Napsal mi recept a poslal mě {2} lékárny. Musím brát léky třikrát denně {3} jídle a zůstat tři dny {4} posteli.",
+        blanks: [
+          { ans: "k", opts: ["do","u","k","na"], note: "jít k lékaři → k + Cách 3 (đi tới chỗ bác sĩ - chỉ người)" },
+          { ans: "v", opts: ["v","na","do","u"], note: "v čekárně → v + Cách 6 (ở trong phòng chờ)" },
+          { ans: "do", opts: ["na","do","k","v"], note: "do lékárny → do + Cách 2 (đi vào hiệu thuốc)" },
+          { ans: "po", opts: ["před","po","za","od"], note: "po jídle → po + Cách 6 (sau bữa ăn)" },
+          { ans: "v", opts: ["na","v","do","u"], note: "v posteli → v + Cách 6 (nằm ở trên/trong giường)" }
+        ],
+        vi: "Mình bị đau đầu và sổ mũi hai ngày rồi nên đã đi khám bác sĩ. Mình đợi trong phòng chờ khoảng hai mươi phút. Bác sĩ rất dễ thương và hỏi mình có triệu chứng gì. Bác sĩ kê đơn thuốc và bảo mình ra hiệu thuốc mua. Mình phải uống thuốc ba lần một ngày sau bữa ăn và nghỉ ngơi trên giường ba ngày."
+      },
+      {
+        id: 7, tag: "Đi lại • A2", title: "Cesta do školy", sub: "Đường đi học ở Praha",
+        text: "Každé ráno odcházím {0} bytu v sedm hodin. Jdu pěšky pět minut {1} zastávku autobusu. Autobus jede přímo {2} stanici metra, kde přestupuju {3} linku C. Cesta trvá celkem půl hodiny a vystupuju přímo {4} univerzitou. {5} tramvaji si často opakuju česká slovíčka.",
+        blanks: [
+          { ans: "z", opts: ["z","od","do","v"], note: "odcházet z bytu → z + Cách 2 (đi ra khỏi căn hộ)" },
+          { ans: "na", opts: ["do","na","v","k"], note: "jít na zastávku → na + Cách 4 (ra bến/trạm dừng)" },
+          { ans: "na", opts: ["v","na","do","u"], note: "jet na stanici → na + Cách 4 (đi tới nhà ga/trạm)" },
+          { ans: "na", opts: ["do","na","v","s"], note: "přestoupit na linku C → na + Cách 4 (chuyển sang tuyến C)" },
+          { ans: "před", opts: ["v","na","před","do"], note: "před univerzitou → před + Cách 7 (ngay phía trước trường đại học)" },
+          { ans: "V", opts: ["Na","V","Do","U"], note: "V tramvaji → v + Cách 6 (ở bên trong xe điện)" }
+        ],
+        vi: "Mỗi sáng mình rời khỏi căn hộ lúc 7 giờ. Mình đi bộ 5 phút ra trạm xe buýt. Xe buýt chạy thẳng tới ga tàu điện ngầm, nơi mình chuyển sang tuyến C. Tổng thời gian đi mất nửa tiếng và mình xuống ngay trước cổng trường đại học. Trên xe điện mình thường ôn lại từ vựng tiếng Séc."
+      },
+      {
+        id: 8, tag: "Thuê nhà • A2", title: "Hledání nového bytu", sub: "Tìm thuê căn hộ mới",
+        text: "Příští měsíc se chceme přestěhovat {0} většího bytu. Hledáme byt 2+kk {1} internetu a už jsme volali makléři. Byt by měl být blízko parku a {2} balkonem, abychom tam mohli sušit prádlo. {3} sobotu se jdeme podívat {4} jeden pěkný byt v Praze 4. Doufám, že nájem nebude {5} nás moc vysoký.",
+        blanks: [
+          { ans: "do", opts: ["do","v","na","k"], note: "přestěhovat se do bytu → do + Cách 2 (chuyển vào căn hộ mới)" },
+          { ans: "na", opts: ["v","na","do","po"], note: "na internetu → na + Cách 6 (ở trên mạng internet)" },
+          { ans: "s", opts: ["s","bez","o","pro"], note: "s balkonem → s + Cách 7 (có ban công)" },
+          { ans: "V", opts: ["Na","V","O","Za"], note: "V sobotu → v + Cách 4 (vào ngày thứ Bảy)" },
+          { ans: "na", opts: ["do","na","v","o"], note: "podívat se na byt → na + Cách 4 (đi xem căn hộ)" },
+          { ans: "pro", opts: ["pro","u","s","od"], note: "pro nás → pro + Cách 4 (đối với chúng tôi)" }
+        ],
+        vi: "Tháng sau chúng mình muốn chuyển sang một căn hộ rộng hơn. Chúng mình đang tìm căn 2+kk trên mạng và đã gọi cho môi giới rồi. Căn hộ nên gần công viên và có ban công để phơi quần áo. Thứ Bảy này chúng mình đi xem một căn rất đẹp ở Praha 4. Hy vọng tiền thuê sẽ không quá cao đối với chúng mình."
+      },
+      {
+        id: 9, tag: "Du lịch • A2", title: "Výlet do Kutné Hory", sub: "Chuyến đi chơi Kutná Hora",
+        text: "{0} dubnu jsme jeli vlakem do Kutné Hory. Ubytovali jsme se {1} malém penzionu nedaleko centra. Dopoledne jsme se procházeli {2} starých uličkách a fotili krásné domy. Na oběd jsme zašli {3} české restaurace a dali si svíčkovou. Večer jsme byli unavení, ale moc spokojení {4} naším výletem.",
+        blanks: [
+          { ans: "V", opts: ["V","Na","O","Do"], note: "V dubnu → v + Cách 6 (vào tháng Tư - các tháng luôn dùng v/ve)" },
+          { ans: "v", opts: ["na","v","do","u"], note: "v penzionu → v + Cách 6 (ở trong nhà nghỉ)" },
+          { ans: "po", opts: ["po","do","k","od"], note: "procházet se po uličkách → po + Cách 6 (đi dạo dọc theo các con phố)" },
+          { ans: "do", opts: ["v","na","do","u"], note: "zajít do restaurace → do + Cách 2 (ghé vào nhà hàng)" },
+          { ans: "s", opts: ["s","o","na","pro"], note: "spokojený s výletem → s + Cách 7 (hài lòng với chuyến đi)" }
+        ],
+        vi: "Vào tháng Tư chúng mình đi tàu hỏa tới Kutná Hora. Chúng mình ở trong một nhà nghỉ nhỏ gần trung tâm. Buổi sáng chúng mình đi dạo quanh các con phố cổ và chụp ảnh những ngôi nhà đẹp. Bữa trưa chúng mình ghé vào một nhà hàng Séc và gọi món thịt bò sốt kem svíčková. Tối đến hơi mệt nhưng rất hài lòng với chuyến đi."
+      },
+      {
+        id: 10, tag: "Sinh nhật • A2", title: "Oslava narozenin", sub: "Tổ chức tiệc sinh nhật",
+        text: "Příští týden má moje máma narozeniny, tak chystám dárek {0} ni. Koupil jsem jí krém {1} drogerii a velkou kytici růží. Oslava bude {2} neděli večer u nás doma. Pozvali jsme celou rodinu a koupili dort {3} cukrárny. Těším se, že budeme všichni spolu {4} jednoho stolu a popřejeme mámě hodně zdraví.",
+        blanks: [
+          { ans: "pro", opts: ["pro","k","na","o"], note: "dárek pro ni → pro + Cách 4 (món quà dành cho mẹ/cô ấy)" },
+          { ans: "v", opts: ["do","v","na","u"], note: "v drogerii → v + Cách 6 (mua ở trong cửa hàng mỹ phẩm/hóa phẩm)" },
+          { ans: "v", opts: ["na","v","o","za"], note: "v neděli → v + Cách 4 (vào ngày Chủ nhật)" },
+          { ans: "z", opts: ["z","do","v","od"], note: "z cukrárny → z + Cách 2 (mua từ tiệm bánh ngọt về)" },
+          { ans: "u", opts: ["na","v","u","k"], note: "u stolu → u + Cách 2 (ngồi quây quần bên bàn ăn)" }
+        ],
+        vi: "Tuần tới là sinh nhật mẹ mình nên mình đang chuẩn bị quà cho mẹ. Mình đã mua cho mẹ kem dưỡng ở tiệm mỹ phẩm và một bó hoa hồng lớn. Bữa tiệc sẽ diễn ra vào tối Chủ nhật tại nhà chúng mình. Chúng mình đã mời cả gia đình và mua bánh kem từ tiệm bánh ngọt. Mình rất mong cả nhà cùng ngồi bên bàn ăn và chúc mẹ thật nhiều sức khỏe."
+      }
+    ];
+
+    // ==================== 3. DỮ LIỆU 25 CÂU SẮP XẾP (TRẬT TỰ TỪ A2) ====================
+    const SENTENCES = [
+      { id: 1, tag: "Vị trí số 2 (jsem se)", vi: "Hôm qua tôi đã xem một bộ phim mới.", chunks: ["Včera","jsem se","dívala","na","nový film."], note: "Trong tiếng Séc, cụm trợ từ 'jsem se' luôn đứng ở vị trí số 2 ngay sau thành phần đầu tiên ('Včera')." },
+      { id: 2, tag: "Vị trí số 2 (si)", vi: "Buổi sáng tôi luôn uống một cốc cà phê.", chunks: ["Ráno","si","vždycky","dávám","hrnek kávy."], note: "Đại từ phản thân 'si' đứng ngay vị trí số 2 sau trạng từ thời gian 'Ráno'." },
+      { id: 3, tag: "Động từ phản thân (se)", vi: "Em trai tôi học tiếng Séc mỗi ngày.", chunks: ["Můj bratr","se","učí","česky","každý den."], note: "Chủ ngữ 'Můj bratr' là cụm vị trí số 1, nên 'se' bắt buộc đứng ngay sau nó (vị trí số 2)." },
+      { id: 4, tag: "Động từ khuyết thiếu", vi: "Mùa đông tôi phải mặc một chiếc áo khoác ấm.", chunks: ["V zimě","si","musím","obléct","teplý kabát."], note: "'si' đứng vị trí số 2, động từ chia 'musím' đứng trước động từ nguyên mẫu 'obléct'." },
+      { id: 5, tag: "Liên từ 'protože'", vi: "Hôm nay tôi không thể đến vì tôi có nhiều việc.", chunks: ["Dnes","nemůžu přijít,","protože","mám","hodně práce."], note: "Trước 'protože' (bởi vì) luôn có dấu phẩy; sau 'protože' giữ trật tự câu bình thường." },
+      { id: 6, tag: "Câu hỏi với 'kde'", vi: "Xin lỗi, trạm xe điện gần nhất ở đâu ạ?", chunks: ["Promiňte,","kde","je","nejbližší","zastávka tramvaje?"], note: "Câu hỏi có từ để hỏi: Từ để hỏi ('kde') + Động từ ('je') + Chủ ngữ." },
+      { id: 7, tag: "Định lượng Cách 2", vi: "Tôi muốn mua hai ký táo và một lít sữa.", chunks: ["Chci","koupit","dvě kila jablek","a","litr mléka."], note: "Sau động từ khuyết thiếu 'Chci' là nguyên mẫu 'koupit', sau định lượng dùng Cách 2 (jablek, mléka)." },
+      { id: 8, tag: "Quá khứ + Phủ định", vi: "Xin lỗi, hôm qua tôi đã quên mua bánh mì.", chunks: ["Promiň,","včera","jsem","zapomněla","koupit chleba."], note: "'jsem' đứng vị trí số 2 của mệnh đề chính (sau 'včera'), trước quá khứ phân từ 'zapomněla'." },
+      { id: 9, tag: "Mệnh đề 'když'", vi: "Khi trời lạnh, tôi luôn đội mũ len và quàng khăn.", chunks: ["Když","je zima,","nosím","čepici","a šálu."], note: "Khi mệnh đề 'Když...' đứng đầu câu, mệnh đề sau thường đặt động từ ('nosím') ngay sau dấu phẩy." },
+      { id: 10, tag: "Đại từ 'ti' vị trí số 2", vi: "Tối nay tôi sẽ gọi điện cho bạn và kể hết mọi chuyện.", chunks: ["Večer","ti","zavolám","a","všechno řeknu."], note: "Đại từ ngắn 'ti' (cho bạn) luôn ưu tiên đứng ở vị trí số 2 ngay sau 'Večer'." },
+      { id: 11, tag: "So sánh hơn A2", vi: "Chiếc áo len này ấm hơn chiếc áo khoác kia.", chunks: ["Tenhle svetr","je","teplejší","než","tamta bunda."], note: "Cấu trúc so sánh hơn chuẩn A2: A + je + tính từ so sánh ('teplejší') + 'než' + B." },
+      { id: 12, tag: "Điều kiện 'bych'", vi: "Tôi muốn gọi một tách trà xanh không đường.", chunks: ["Dala","bych si","šálek","zeleného čaje","bez cukru."], note: "Thứ tự chuẩn của trợ từ điều kiện + phản thân luôn là 'bych si' (vị trí số 2, sau 'Dala')." },
+      { id: 13, tag: "Mục đích 'aby'", vi: "Tôi học tiếng Séc chăm chỉ để thi đỗ kỳ thi A2.", chunks: ["Učím se","česky,","abych","udělala","zkoušku A2."], note: "Trước 'abych' (để tôi...) luôn có dấu phẩy và động từ phía sau chia ở dạng quá khứ ('udělala')." },
+      { id: 14, tag: "Thời gian + Địa điểm", vi: "Cuối tuần trước chúng tôi đã đi thăm bà.", chunks: ["Minulý víkend","jsme","jeli","navštívit","babičku."], note: "Trạng từ thời gian ('Minulý víkend') đặt đầu câu, trợ từ 'jsme' đứng ngay vị trí số 2." },
+      { id: 15, tag: "Tương lai 'budu'", vi: "Ngày mai lúc 6 giờ tôi sẽ đợi bạn trước ga tàu điện ngầm.", chunks: ["Zítra v šest","na tebe","budu čekat","před","metrem."], note: "Tương lai động từ chưa hoàn thành: 'budu' + nguyên mẫu ('čekat')." },
+      { id: 16, tag: "Liên từ 'ale'", vi: "Anh ấy hơi nghiêm khắc, nhưng lại rất tốt bụng.", chunks: ["Je","trochu přísný,","ale","je","moc hodný."], note: "Trước 'ale' (nhưng) luôn có dấu phẩy trong tiếng Séc." },
+      { id: 17, tag: "Lịch sự với 'můžete'", vi: "Bạn có thể nhắc lại câu đó chậm hơn được không?", chunks: ["Můžete","mi","tu větu","zopakovat","pomaleji?"], note: "Câu hỏi Có/Không đưa động từ 'Můžete' lên đầu, đại từ 'mi' đứng vị trí số 2." },
+      { id: 18, tag: "Mệnh đề 'že'", vi: "Tôi nghĩ rằng cô giáo của chúng ta rất kiên nhẫn.", chunks: ["Myslím,","že","naše učitelka","je","moc trpělivá."], note: "Trước liên từ 'že' (rằng) luôn phải có dấu phẩy." },
+      { id: 19, tag: "Khám bệnh A2", vi: "Tôi bị đau họng từ hôm qua nên tôi không đi làm.", chunks: ["Od včerejška","mě","bolí v krku,","takže","nejdu do práce."], note: "'mě' (tôi - Cách 4) đứng ở vị trí số 2 ngay sau 'Od včerejška'." },
+      { id: 20, tag: "Đồ ăn & Sở thích", vi: "Tôi rất thích món ăn Việt Nam và hay nấu ăn ở nhà.", chunks: ["Mám","moc ráda","vietnamské jídlo","a","často vařím doma."], note: "Cụm 'mít rád/ráda' ôm lấy trạng từ chỉ mức độ ('moc') ở giữa: 'Mám moc ráda...'." },
+      { id: 21, tag: "Thời gian 'kdy'", vi: "Bạn có biết chuyến tàu đi Brno khởi hành lúc mấy giờ không?", chunks: ["Víš,","v kolik hodin","odjíždí","vlak","do Brna?"], note: "Câu hỏi gián tiếp sau 'Víš,' giữ từ để hỏi ('v kolik hodin') rồi tới động từ ('odjíždí')." },
+      { id: 22, tag: "Kế hoạch tương lai", vi: "Năm sau chúng tôi muốn chuyển sang một căn hộ lớn hơn.", chunks: ["Příští rok","se","chceme přestěhovat","do","většího bytu."], note: "'se' tách khỏi 'přestěhovat se' và nhảy lên vị trí số 2 ngay sau 'Příští rok'." },
+      { id: 23, tag: "Mua sắm lịch sự", vi: "Tôi có thể thử chiếc váy màu xanh kia được không?", chunks: ["Můžu","si","vyzkoušet","tamty","modré šaty?"], note: "Sau động từ đầu câu 'Můžu', 'si' đứng ngay vị trí số 2 trước nguyên mẫu 'vyzkoušet'." },
+      { id: 24, tag: "Mệnh lệnh lịch sự", vi: "Làm ơn mở cửa sổ ra một chút vì trong phòng nóng quá.", chunks: ["Otevři","prosím","okno,","protože","je tady horko."], note: "Động từ mệnh lệnh 'Otevři' đặt đầu câu, 'prosím' chèn nhẹ ngay sau để lịch sự." },
+      { id: 25, tag: "Lời nhắn ngọt ngào", vi: "Anh rất vui vì mỗi ngày chúng mình đều ở bên nhau.", chunks: ["Jsem","moc rád,","že","jsme","každý den spolu."], note: "Sau 'že', động từ 'jsme' đứng ngay vị trí số 2 (ngay sau 'že' khi chủ ngữ ẩn)." }
+    ];
+
+    // ==================== STATE & AUDIO ====================
+    const SPEEDS = [0.8, 0.95, 1.0];
+    let speedIndex = 0;
+
+    function toggleSpeed() {
+      speedIndex = (speedIndex + 1) % SPEEDS.length;
+      const r = SPEEDS[speedIndex];
+      document.getElementById("speedBtn").textContent = r < 0.9 ? `🐢 ${r}x` : (r < 1 ? `🔊 ${r}x` : `⚡ 1.0x`);
+    }
+
+    function speakCzech(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const csVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("cs"));
+      if (csVoice) utter.voice = csVoice;
+      utter.lang = "cs-CZ";
+      utter.rate = SPEEDS[speedIndex];
+      window.speechSynthesis.speak(utter);
+    }
+
+    function switchTab(tab) {
+      ["vocab","reading","order"].forEach(t => {
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+        document.getElementById("sec" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+    }
+
+    // ==================== TAB 1 LOGIC: TỪ VỰNG ====================
+    const BASE_CARDS = RAW_DATA.map((r, i) => ({
+      id: i + 1, topic: r[0], cz: r[1], vi: r[2], note: r[3],
+      ex: r[4], exVi: r[5], icon: r[6],
+      syns: r[7] ? r[7].split("|").map(s => s.trim().toLowerCase()) : []
+    }));
+
+    const CZ_CHARS = ["č","ř","š","ž","ě","ů","ú","á","í","é","ý","ť","ď","ň"];
+    let cards = [...BASE_CARDS];
+    let currentTopic = "Tất cả";
+    let searchQuery = "";
+    // Mỗi lần vào lại trang đều mặc định ẩn từ đã thuộc để không hiện lại
+    let onlyUnlearned = true;
+    let showAllInModal = false;
+    let currentIndex = 0;
+    let learnedIds = JSON.parse(localStorage.getItem("cz_vocab5_250_learned") || "[]");
+
+    function getFilteredCards() {
+      const q = searchQuery.toLowerCase().trim();
+      return cards.filter(c => {
+        const matchTopic = currentTopic === "Tất cả" || c.topic === currentTopic;
+        const matchStatus = !onlyUnlearned || !learnedIds.includes(c.id);
+        const matchSearch = !q || c.cz.toLowerCase().includes(q) || c.vi.toLowerCase().includes(q) || c.note.toLowerCase().includes(q);
+        return matchTopic && matchStatus && matchSearch;
+      });
+    }
+
+    function onSearch() { searchQuery = document.getElementById("searchInput").value; currentIndex = 0; renderCard(); }
+
+    function renderTopics() {
+      const topics = ["Tất cả", ...new Set(BASE_CARDS.map(c => c.topic))];
+      document.getElementById("topics").innerHTML = topics.map(t =>
+        `<button class="pill-btn ${t === currentTopic ? "active" : ""}" onclick="selectTopic('${t}')">${t}</button>`
+      ).join("");
+    }
+
+    function renderCzKeys() {
+      document.getElementById("czKeys").innerHTML = CZ_CHARS.map(ch =>
+        `<button type="button" class="cz-key" onclick="insertChar('${ch}')">${ch}</button>`
+      ).join("");
+    }
+
+    function insertChar(ch) {
+      const input = document.getElementById("inputCz");
+      const s = input.selectionStart ?? input.value.length;
+      const e = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, s) + ch + input.value.slice(e);
+      input.focus();
+      input.setSelectionRange(s + ch.length, s + ch.length);
+    }
+
+    function selectTopic(topic) { currentTopic = topic; currentIndex = 0; renderTopics(); renderCard(); }
+
+    function syncUnlearnedBtnUI() {
+      const btn = document.getElementById("filterUnlearnedBtn");
+      btn.classList.toggle("active", onlyUnlearned);
+      btn.textContent = onlyUnlearned ? "Đang ẩn đã thuộc" : "Hiện cả đã thuộc";
+    }
+
+    function toggleUnlearned() {
+      onlyUnlearned = !onlyUnlearned;
+      currentIndex = 0;
+      syncUnlearnedBtnUI();
+      renderCard();
+    }
+
+    function shuffleCards() {
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      currentIndex = 0;
+      renderCard();
+    }
+
+    // ==================== BẢNG Ô VUÔNG 1–250 ====================
+    function openGridModal() {
+      renderNumGrid();
+      document.getElementById("gridModalBackdrop").classList.add("open");
+    }
+
+    function closeGridModal() {
+      document.getElementById("gridModalBackdrop").classList.remove("open");
+    }
+
+    function toggleShowAllInModal() {
+      showAllInModal = !showAllInModal;
+      const b = document.getElementById("modalShowAllBtn");
+      b.classList.toggle("active", !showAllInModal);
+      b.textContent = showAllInModal ? "Đang hiện 1–250" : "Hiện cả đã thuộc";
+      renderNumGrid();
+    }
+
+    function renderNumGrid() {
+      const activeList = getFilteredCards();
+      const activeItem = activeList[currentIndex] || null;
+
+      // Sắp xếp theo số thứ tự id 1..250 cho dễ nhìn bảng số
+      const orderedById = [...BASE_CARDS].sort((a, b) => a.id - b.id);
+      const visibleBoxes = showAllInModal
+        ? orderedById
+        : orderedById.filter(item => !learnedIds.includes(item.id));
+
+      document.getElementById("numGrid").innerHTML = visibleBoxes.map(item => {
+        const isLearned = learnedIds.includes(item.id);
+        const isCur = activeItem && activeItem.id === item.id;
+        return `<button type="button" class="num-square ${isLearned ? "learned-box" : "unlearned-box"} ${isCur ? "current-box" : ""}" onclick="jumpToCardById(${item.id})">${item.id}</button>`;
+      }).join("");
+    }
+
+    function jumpToCardById(cardId) {
+      const target = BASE_CARDS.find(c => c.id === cardId);
+      if (!target) return;
+
+      // Nếu đang lọc chủ đề khác hoặc đang ẩn từ đã thuộc mà bấm vào 1 từ đã thuộc, mở rộng bộ lọc cho khớp để nhảy tới ngay
+      if (currentTopic !== "Tất cả" && target.topic !== currentTopic) {
+        currentTopic = "Tất cả";
+        renderTopics();
+      }
+      if (onlyUnlearned && learnedIds.includes(cardId)) {
+        onlyUnlearned = false;
+        syncUnlearnedBtnUI();
+      }
+
+      const list = getFilteredCards();
+      const foundIdx = list.findIndex(c => c.id === cardId);
+      if (foundIdx !== -1) {
+        currentIndex = foundIdx;
+      }
+      closeGridModal();
+      renderCard();
+    }
+
+    function openFront() {
+      document.getElementById("frontView").style.display = "block";
+      document.getElementById("backView").classList.remove("show");
+      document.getElementById("hintBtn").style.visibility = "visible";
+    }
+    function openBack() {
+      document.getElementById("frontView").style.display = "none";
+      document.getElementById("backView").classList.add("show");
+      document.getElementById("hintBtn").style.visibility = "hidden";
+    }
+
+    function showHint() {
+      const item = getFilteredCards()[currentIndex];
+      if (!item) return;
+      document.getElementById("hintText").textContent = `Gợi ý: ${item.cz.slice(0, 2)}... (${item.cz.length} ký tự)`;
+    }
+
+    function highlightDiff(userStr, targetStr) {
+      const u = userStr.trim();
+      const t = targetStr.trim();
+      if (!u) return `<span class="char-wrong">(chưa nhập)</span>`;
+      let html = "";
+      for (let i = 0; i < u.length; i++) {
+        const ch = u[i], tCh = t[i] || "";
+        html += ch.toLowerCase() === tCh.toLowerCase()
+          ? `<span class="char-ok">${ch}</span>`
+          : `<span class="char-wrong">${ch}</span>`;
+      }
+      return html;
+    }
+
+    function checkInput() {
+      const item = getFilteredCards()[currentIndex];
+      if (!item) return;
+      const userRaw = document.getElementById("inputCz").value;
+      const u = userRaw.toLowerCase().replace(/\s+/g, " ").trim();
+      const t = item.cz.toLowerCase().trim();
+      let html = "";
+      if (u === t) {
+        html = `<div class="diff-line">✅ Chính xác! <span class="target-word">${item.cz}</span></div>`;
+        speakCzech(item.cz);
+      } else if (u && item.syns.includes(u)) {
+        html = `<div class="syn-note">💡 Bạn gõ <strong>${userRaw.trim()}</strong> — đúng nghĩa rồi! Thẻ này đang ôn từ <strong>${item.cz}</strong>.</div>`;
+        speakCzech(item.cz);
+      } else {
+        html = `<div class="diff-line">${highlightDiff(userRaw, item.cz)} → Chuẩn: <span class="target-word">${item.cz}</span></div>`;
+      }
+      document.getElementById("diffContent").innerHTML = html;
+      document.getElementById("resultBox").classList.add("show");
+    }
+
+    function dontRemember() {
+      const item = getFilteredCards()[currentIndex];
+      if (!item) return;
+      document.getElementById("diffContent").innerHTML = `<div class="diff-line">Đáp án chuẩn: <span class="target-word">${item.cz}</span></div>`;
+      document.getElementById("resultBox").classList.add("show");
+      speakCzech(item.cz);
+    }
+
+    function renderCard() {
+      const list = getFilteredCards();
+      document.getElementById("learnedCount").textContent = `Đã thuộc: ${learnedIds.length} / ${BASE_CARDS.length}`;
+      openFront();
+      document.getElementById("inputCz").value = "";
+      document.getElementById("hintText").textContent = "";
+      document.getElementById("resultBox").classList.remove("show");
+
+      if (!list.length) {
+        document.getElementById("counter").textContent = "0 / 0 (Bảng 1–250)";
+        document.getElementById("viPrompt").textContent = "Đã học hết các từ trong bộ lọc này!";
+        document.getElementById("visualBox").classList.remove("show");
+        document.getElementById("seasonBadge").style.display = "none";
+        document.getElementById("learnedBtn").textContent = "✓ Đánh dấu thuộc";
+        document.getElementById("learnedBtn").classList.remove("learned");
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = 0;
+      const item = list[currentIndex];
+
+      document.getElementById("counter").textContent = `Thẻ #${item.id} (${currentIndex + 1}/${list.length})`;
+      document.getElementById("cardTopic").textContent = item.topic;
+      document.getElementById("viPrompt").textContent = item.vi;
+
+      const vBox = document.getElementById("visualBox");
+      const bvBox = document.getElementById("backVisualBox");
+      if (item.icon) {
+        vBox.textContent = item.icon; bvBox.textContent = item.icon;
+        vBox.classList.add("show"); bvBox.classList.add("show");
+      } else {
+        vBox.classList.remove("show"); bvBox.classList.remove("show");
+      }
+
+      const sBadge = document.getElementById("seasonBadge");
+      if (item.note === "NÓNG") { sBadge.textContent = "☀️ Mùa nóng"; sBadge.className = "season-badge season-hot"; sBadge.style.display = "inline-block"; }
+      else if (item.note === "LẠNH") { sBadge.textContent = "❄️ Mùa lạnh"; sBadge.className = "season-badge season-cold"; sBadge.style.display = "inline-block"; }
+      else if (item.note === "CHUNG") { sBadge.textContent = "🌤️ Quanh năm"; sBadge.className = "season-badge season-all"; sBadge.style.display = "inline-block"; }
+      else { sBadge.style.display = "none"; }
+
+      document.getElementById("backVi").textContent = item.vi;
+      document.getElementById("backCz").textContent = item.cz;
+
+      let rows = "";
+      if (item.note && !["NÓNG","LẠNH","CHUNG"].includes(item.note)) {
+        rows += `<div class="info-item note"><div><span class="tag note">Ghi chú</span>${item.note}</div></div>`;
+      }
+      if (item.ex) {
+        rows += `<div class="info-item ex"><div><span class="tag ex">Ví dụ</span><strong>${item.ex}</strong><div class="ex-vi">→ ${item.exVi}</div></div><button class="mini-speak" onclick="speakCurrentEx()">🔊</button></div>`;
+      }
+      document.getElementById("infoList").innerHTML = rows;
+
+      const isLearned = learnedIds.includes(item.id);
+      const btn = document.getElementById("learnedBtn");
+      btn.textContent = isLearned ? "★ Đã thuộc" : "✓ Đánh dấu thuộc";
+      btn.classList.toggle("learned", isLearned);
+    }
+
+    function nextCard() { const l = getFilteredCards(); if (!l.length) return; currentIndex = (currentIndex + 1) % l.length; renderCard(); }
+    function prevCard() { const l = getFilteredCards(); if (!l.length) return; currentIndex = (currentIndex - 1 + l.length) % l.length; renderCard(); }
+    function toggleLearned() {
+      const item = getFilteredCards()[currentIndex];
+      if (!item) return;
+      learnedIds = learnedIds.includes(item.id) ? learnedIds.filter(id => id !== item.id) : [...learnedIds, item.id];
+      localStorage.setItem("cz_vocab5_250_learned", JSON.stringify(learnedIds));
+      renderCard();
+    }
+    function speakCurrentCz() { const item = getFilteredCards()[currentIndex]; if (item) speakCzech(item.cz); }
+    function speakCurrentEx() { const item = getFilteredCards()[currentIndex]; if (item && item.ex) speakCzech(item.ex); }
+
+    // ==================== TAB 2 LOGIC: ĐỌC HIỂU ĐIỀN GIỚI TỪ ====================
+    let readingIdx = 0;
+    let readingDone = JSON.parse(localStorage.getItem("cz_a2_read_done") || "[]");
+
+    function renderReadingTabs() {
+      document.getElementById("readingTabs").innerHTML = READINGS.map((r, i) => {
+        const done = readingDone.includes(r.id);
+        return `<button class="pill-btn ${done ? "done" : ""} ${i === readingIdx ? "active" : ""}" onclick="selectReading(${i})">${done ? "✓ " : ""}Bài ${i + 1}</button>`;
+      }).join("");
+      document.getElementById("readingCounter").textContent = `Bài ${readingIdx + 1} / ${READINGS.length}`;
+      document.getElementById("readingDoneCount").textContent = `Hoàn thành: ${readingDone.length} / ${READINGS.length}`;
+    }
+
+    function selectReading(i) { readingIdx = i; renderReading(); }
+
+    function renderReading() {
+      renderReadingTabs();
+      const r = READINGS[readingIdx];
+      document.getElementById("readingTag").textContent = r.tag;
+      document.getElementById("readingTitle").textContent = r.title;
+      document.getElementById("readingSub").textContent = r.sub;
+
+      let html = r.text;
+      r.blanks.forEach((b, bi) => {
+        const optsHtml = `<option value="">___</option>` + b.opts.map(o => `<option value="${o}">${o}</option>`).join("");
+        html = html.replace(`{${bi}}`, `<select class="blank-select" id="rBlank_${bi}">${optsHtml}</select><span id="rFix_${bi}"></span>`);
+      });
+      document.getElementById("readingBody").innerHTML = html;
+
+      const trans = document.getElementById("readingTrans");
+      trans.textContent = "🇻🇳 Bản dịch: " + r.vi;
+      trans.classList.remove("show");
+
+      const exp = document.getElementById("readingExplain");
+      exp.innerHTML = "";
+      exp.classList.remove("show");
+    }
+
+    function checkReading() {
+      const r = READINGS[readingIdx];
+      let correctCount = 0;
+      let expHtml = "";
+
+      r.blanks.forEach((b, bi) => {
+        const sel = document.getElementById(`rBlank_${bi}`);
+        const fix = document.getElementById(`rFix_${bi}`);
+        const val = sel.value;
+        const isOk = val === b.ans;
+        sel.classList.remove("correct","wrong");
+        sel.classList.add(isOk ? "correct" : "wrong");
+        fix.innerHTML = isOk ? "" : `<span class="blank-fix">${b.ans}</span>`;
+        if (isOk) correctCount++;
+        expHtml += `<div class="explain-item ${isOk ? "ok" : "bad"}"><strong>Ô ${bi + 1} (${b.ans}):</strong> ${b.note}</div>`;
+      });
+
+      const exp = document.getElementById("readingExplain");
+      exp.innerHTML = `<div style="font-weight:700; margin-bottom:2px;">Kết quả: ${correctCount} / ${r.blanks.length} giới từ đúng ${correctCount === r.blanks.length ? "🎉 Xuất sắc!" : ""}</div>` + expHtml;
+      exp.classList.add("show");
+
+      if (correctCount === r.blanks.length && !readingDone.includes(r.id)) {
+        readingDone.push(r.id);
+        localStorage.setItem("cz_a2_read_done", JSON.stringify(readingDone));
+        renderReadingTabs();
+      }
+    }
+
+    function toggleReadingTrans() { document.getElementById("readingTrans").classList.toggle("show"); }
+    function resetReading() { renderReading(); }
+    function nextReading() { readingIdx = (readingIdx + 1) % READINGS.length; renderReading(); }
+
+    function speakFullReading() {
+      const r = READINGS[readingIdx];
+      let full = r.text;
+      r.blanks.forEach((b, bi) => { full = full.replace(`{${bi}}`, b.ans); });
+      speakCzech(full);
+    }
+
+    // ==================== TAB 3 LOGIC: SẮP XẾP CÂU A2 ====================
+    let orderIdx = 0;
+    let orderDone = JSON.parse(localStorage.getItem("cz_a2_sent_done") || "[]");
+    let scrambledChunks = [];
+    let pickedIndices = [];
+
+    function renderOrder() {
+      const s = SENTENCES[orderIdx];
+      document.getElementById("orderCounter").textContent = `Câu ${orderIdx + 1} / ${SENTENCES.length}`;
+      document.getElementById("orderDoneCount").textContent = `Đã đúng: ${orderDone.length} / ${SENTENCES.length}`;
+      document.getElementById("orderTag").textContent = s.tag;
+      document.getElementById("orderVi").textContent = "🇻🇳 " + s.vi;
+
+      scrambledChunks = s.chunks.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = scrambledChunks.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [scrambledChunks[i], scrambledChunks[j]] = [scrambledChunks[j], scrambledChunks[i]];
+      }
+      if (scrambledChunks.every((c, i) => c.origIdx === i) && scrambledChunks.length > 1) {
+        [scrambledChunks[0], scrambledChunks[1]] = [scrambledChunks[1], scrambledChunks[0]];
+      }
+
+      pickedIndices = [];
+      const fb = document.getElementById("orderFeedback");
+      fb.className = "sent-feedback";
+      fb.innerHTML = "";
+      renderOrderZones();
+    }
+
+    function renderOrderZones() {
+      const az = document.getElementById("answerZone");
+      az.className = "answer-zone";
+      if (!pickedIndices.length) {
+        az.innerHTML = `<span class="zone-placeholder">Bấm vào các mảnh từ bên dưới để ghép thành câu tiếng Séc...</span>`;
+      } else {
+        az.innerHTML = pickedIndices.map((scIdx, pos) =>
+          `<button type="button" class="word-chip picked" onclick="unpickChunk(${pos})">${scrambledChunks[scIdx].text}</button>`
+        ).join("");
+      }
+
+      document.getElementById("wordBank").innerHTML = scrambledChunks.map((c, scIdx) =>
+        `<button type="button" class="word-chip ${pickedIndices.includes(scIdx) ? "used" : ""}" onclick="pickChunk(${scIdx})">${c.text}</button>`
+      ).join("");
+    }
+
+    function pickChunk(scIdx) {
+      if (pickedIndices.includes(scIdx)) return;
+      pickedIndices.push(scIdx);
+      renderOrderZones();
+    }
+
+    function unpickChunk(pos) {
+      pickedIndices.splice(pos, 1);
+      renderOrderZones();
+    }
+
+    function clearOrder() {
+      pickedIndices = [];
+      const fb = document.getElementById("orderFeedback");
+      fb.className = "sent-feedback";
+      fb.innerHTML = "";
+      renderOrderZones();
+    }
+
+    function hintNextChunk() {
+      const s = SENTENCES[orderIdx];
+      let keep = 0;
+      while (keep < pickedIndices.length && scrambledChunks[pickedIndices[keep]].text === s.chunks[keep]) {
+        keep++;
+      }
+      pickedIndices = pickedIndices.slice(0, keep);
+      if (keep < s.chunks.length) {
+        const nextIdx = scrambledChunks.findIndex((c, i) => c.text === s.chunks[keep] && !pickedIndices.includes(i));
+        if (nextIdx !== -1) pickedIndices.push(nextIdx);
+      }
+      renderOrderZones();
+    }
+
+    function checkOrder() {
+      const s = SENTENCES[orderIdx];
+      const userSent = pickedIndices.map(i => scrambledChunks[i].text).join(" ").trim();
+      const targetSent = s.chunks.join(" ").trim();
+      const az = document.getElementById("answerZone");
+      const fb = document.getElementById("orderFeedback");
+
+      if (pickedIndices.length < s.chunks.length) {
+        fb.className = "sent-feedback show bad";
+        fb.innerHTML = "Bạn chưa ghép hết các mảnh từ rồi — ghép đủ rồi bấm Kiểm tra nhé!";
+        return;
+      }
+
+      if (userSent.toLowerCase() === targetSent.toLowerCase()) {
+        az.classList.add("ok");
+        fb.className = "sent-feedback show ok";
+        fb.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>✅ Chuẩn ngữ pháp A2!</strong>
+            <button class="mini-speak" onclick="speakOrderTarget()">🔊 Nghe</button>
+          </div>
+          <div><strong>${targetSent}</strong></div>
+          <div style="font-size:0.82rem;">💡 ${s.note}</div>
+        `;
+        speakCzech(targetSent);
+        if (!orderDone.includes(s.id)) {
+          orderDone.push(s.id);
+          localStorage.setItem("cz_a2_sent_done", JSON.stringify(orderDone));
+          document.getElementById("orderDoneCount").textContent = `Đã đúng: ${orderDone.length} / ${SENTENCES.length}`;
+        }
+      } else {
+        az.classList.add("bad");
+        fb.className = "sent-feedback show bad";
+        fb.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>Chưa đúng trật tự lắm!</strong>
+            <button class="mini-speak" onclick="speakOrderTarget()">🔊 Nghe câu chuẩn</button>
+          </div>
+          <div>Câu chuẩn: <strong>${targetSent}</strong></div>
+          <div style="font-size:0.82rem;">💡 ${s.note}</div>
+        `;
+      }
+    }
+
+    function speakOrderTarget() { speakCzech(SENTENCES[orderIdx].chunks.join(" ")); }
+    function nextOrder() { orderIdx = (orderIdx + 1) % SENTENCES.length; renderOrder(); }
+    function prevOrder() { orderIdx = (orderIdx - 1 + SENTENCES.length) % SENTENCES.length; renderOrder(); }
+
+    // ==================== INIT ====================
+    syncUnlearnedBtnUI();
+    renderTopics();
+    renderCzKeys();
+    renderCard();
+    renderReading();
+    renderOrder();
+  </script>
+</body>
+</html>
